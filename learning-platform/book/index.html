@@ -75,7 +75,7 @@ const tip=document.createElement("p");tip.textContent=chapter.advanced;tipbox.ap
 detail.append(h,explHead,expl,topicsHead,ul,tipbox);
 if(chapter.example){const exHead=document.createElement("h4");exHead.textContent="مثال کاربردی";const ex=document.createElement("p");ex.textContent=chapter.example;detail.append(exHead,ex);}
 if(chapter.pitfall){const pbox=document.createElement("div");pbox.className="advanced-note";const ph=document.createElement("strong");ph.textContent="دام رایج";const pt=document.createElement("p");pt.textContent=chapter.pitfall;pbox.append(ph,pt);detail.append(pbox);}
-if(chapter.sourcePages){const source=document.createElement("p");source.style.cssText="margin-top:13px;font-size:10px;color:var(--muted)";source.textContent="صفحات متناظر در PDF: "+chapter.sourcePages;detail.append(source);}
+if(chapter.sourcePages){const source=document.createElement("p");source.style.cssText="margin-top:13px;font-size:10px;color:var(--muted)";source.textContent="صفحات کتاب درسی: "+chapter.sourcePages;detail.append(source);}
 detail.classList.remove("hidden");detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 if(course){
