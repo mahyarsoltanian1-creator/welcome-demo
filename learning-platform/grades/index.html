@@ -91,7 +91,7 @@ function renderBooks(list){
 bookGrid.innerHTML="";
 $("catalogLabel").textContent="پایهٔ "+gradeNames[grade]+(branch?" | "+branchNames[branch]:"");
 list.forEach((title,i)=>{
-const a=document.createElement("a");a.className="book-card";a.href="../book/?"+new URLSearchParams({g:String(grade),b:(title.includes("ریاضی")||title.includes("هندسه")||title.includes("حسابان")||title.includes("آمار"))?"math":title.includes("علوم تجربی")?"science":"generic",t:title,...(branch?{branch}: {})}).toString();
+const a=document.createElement("a");a.className="book-card";a.href="../book/?"+new URLSearchParams({g:String(grade),b:(title.includes("ریاضی")||title.includes("هندسه")||title.includes("حسابان")||title.includes("آمار"))?"math":title.includes("علوم تجربی")?"science":title.includes("عربی")?"arabic":"generic",t:title,...(branch?{branch}: {})}).toString();
 const icon=document.createElement("span");icon.className="book-icon";icon.textContent=title.includes("ریاضی")||title.includes("هندسه")?"📐":title.includes("علوم")||title.includes("زیست")||title.includes("شیمی")||title.includes("فیزیک")?"🔬":title.includes("عربی")||title.includes("انگلیسی")?"🗣️":"📘";
 const info=document.createElement("span");const strong=document.createElement("strong");strong.textContent=title;const small=document.createElement("small");small.textContent="ورود به صفحهٔ اختصاصی کتاب";info.append(strong,small);a.append(icon,info);bookGrid.appendChild(a);
 });
