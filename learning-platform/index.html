@@ -75,7 +75,10 @@
       box-shadow:0 7px 17px rgba(119,101,223,.22);
     }
     .brand small { display:block; font-size:11px; color:var(--muted); font-weight:500; margin-top:1px; }
-    .nav-tag { font-size:12px; color:#6559a9; background:#f0edff; padding:8px 13px; border-radius:999px; font-weight:700; }
+    .nav-actions { display:flex; align-items:center; gap:9px; }
+    .nav-tag { font-size:12px; color:#6559a9; background:#f0edff; padding:8px 13px; border-radius:999px; font-weight:700; white-space:nowrap; }
+    .nav-back { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:8px 13px; border-radius:12px; cursor:pointer; font:700 11px "Vazirmatn",Tahoma,sans-serif; }
+    .nav-back:hover { border-color:var(--purple); color:var(--purple); }
     main { padding: 38px 0 70px; }
     .hero { text-align:center; max-width:760px; margin:0 auto 34px; }
     .eyebrow {
@@ -200,7 +203,10 @@
         <div class="brand-mark" aria-hidden="true">✦</div>
         <div>راهِ دانش<small>همراه یادگیری، از اول تا دوازدهم</small></div>
       </div>
-      <span class="nav-tag">نسخهٔ آزمایشی ۰.۱</span>
+      <div class="nav-actions">
+        <button type="button" class="nav-back hidden" id="navBack">بازگشت</button>
+        <span class="nav-tag">نسخهٔ آزمایشی ۰.۲</span>
+      </div>
     </nav>
   </header>
 
@@ -227,7 +233,7 @@
       </section>
     </section>
 
-    <section class="panel" aria-labelledby="grade-title">
+    <section class="panel" id="gradePanel" aria-labelledby="grade-title">
       <div class="section-heading">
         <div class="step">۱</div>
         <div>
@@ -336,6 +342,8 @@
 
     const gradeButtons = Array.from(document.querySelectorAll(".grade-btn"));
     const branchButtons = Array.from(document.querySelectorAll(".branch-btn"));
+    const heroPanel = document.querySelector(".hero");
+    const gradePanel = document.getElementById("gradePanel");
     const branchPanel = document.getElementById("branchPanel");
     const booksPanel = document.getElementById("booksPanel");
     const emptyPanel = document.getElementById("emptyPanel");
@@ -345,11 +353,64 @@
     const courseChip = document.getElementById("courseChip");
     const chapterList = document.getElementById("chapterList");
     const chapterDetail = document.getElementById("chapterDetail");
-    document.getElementById("backToBooks").addEventListener("click", function() {
+    const navBack = document.getElementById("navBack");
+
+    function showSelectionScreen() {
+      selectedGrade = null;
+      selectedBranch = null;
+      gradeButtons.forEach(function(item) { item.classList.remove("active"); });
+      branchButtons.forEach(function(item) { item.classList.remove("active"); });
+      heroPanel.classList.remove("hidden");
+      gradePanel.classList.remove("hidden");
+      emptyPanel.classList.remove("hidden");
+      branchPanel.classList.add("hidden");
+      booksPanel.classList.add("hidden");
       chaptersPanel.classList.add("hidden");
+      navBack.classList.add("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function showBranchScreen() {
+      heroPanel.classList.add("hidden");
+      gradePanel.classList.add("hidden");
+      emptyPanel.classList.add("hidden");
+      branchPanel.classList.remove("hidden");
+      booksPanel.classList.add("hidden");
+      chaptersPanel.classList.add("hidden");
+      navBack.textContent = "بازگشت به انتخاب پایه";
+      navBack.classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function showBookCatalog() {
+      heroPanel.classList.add("hidden");
+      gradePanel.classList.add("hidden");
+      emptyPanel.classList.add("hidden");
+      branchPanel.classList.add("hidden");
       booksPanel.classList.remove("hidden");
-      booksPanel.scrollIntoView({behavior:"smooth",block:"start"});
+      chaptersPanel.classList.add("hidden");
+      navBack.textContent = "تغییر پایه و رشته";
+      navBack.classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    function showBookWorkspace() {
+      booksPanel.classList.add("hidden");
+      chaptersPanel.classList.remove("hidden");
+      navBack.textContent = "بازگشت به کتاب‌ها";
+      navBack.classList.remove("hidden");
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    navBack.addEventListener("click", function() {
+      if (!chaptersPanel.classList.contains("hidden")) {
+        showBookCatalog();
+      } else {
+        showSelectionScreen();
+      }
     });
+
+    document.getElementById("backToBooks").addEventListener("click", showBookCatalog);
 
     const themeButtons = Array.from(document.querySelectorAll("[data-theme-choice]"));
     const validThemes = ["light","dark","blue","red","green","cream"];
@@ -455,16 +516,14 @@
         const strong = document.createElement("strong");
         strong.textContent = title;
         const small = document.createElement("small");
-        small.textContent = "برای دیدن فصل‌ها انتخاب کن";
+        small.textContent = "ورود به محیط اختصاصی کتاب";
         info.appendChild(strong);
         info.appendChild(small);
         card.appendChild(icon);
         card.appendChild(info);
         bookGrid.appendChild(card);
       });
-      booksPanel.classList.remove("hidden");
-      chaptersPanel.classList.add("hidden");
-      emptyPanel.classList.add("hidden");
+      showBookCatalog();
     }
 
     function openCourse(title) {
@@ -478,7 +537,7 @@
       if (!course) {
         const msg = document.createElement("div");
         msg.className = "empty-state";
-        msg.textContent = "ساختار این بخش آماده است؛ فصل‌ها و توضیحات این کتاب پس از تطبیق با نسخهٔ رسمی همان سال تحصیلی به آن اضافه می‌شوند.";
+        msg.textContent = "محیط اختصاصی این کتاب آماده است. برای نوشتن فصل‌ها و درس‌نامهٔ دقیق، PDF همین کتاب و سال تحصیلی‌اش را به ما بده تا محتوا را با فهرست رسمی تطبیق دهیم.";
         chapterList.appendChild(msg);
       } else {
         course.chapters.forEach(function(chapter,index) {
@@ -494,9 +553,7 @@
           chapterList.appendChild(btn);
         });
       }
-      booksPanel.classList.add("hidden");
-      chaptersPanel.classList.remove("hidden");
-      chaptersPanel.scrollIntoView({behavior:"smooth",block:"start"});
+      showBookWorkspace();
     }
 
     function renderChapterDetail(chapter,index,courseName) {
@@ -540,14 +597,9 @@
         gradeButtons.forEach(function(item) { item.classList.toggle("active", item === button); });
         branchButtons.forEach(function(item) { item.classList.remove("active"); });
         if (selectedGrade >= 10) {
-          branchPanel.classList.remove("hidden");
-          booksPanel.classList.add("hidden");
-          emptyPanel.classList.add("hidden");
-          branchPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+          showBranchScreen();
         } else {
-          branchPanel.classList.add("hidden");
           renderBooks();
-          booksPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
         }
       });
     });
@@ -558,7 +610,6 @@
         selectedBranch = button.dataset.branch;
         branchButtons.forEach(function(item) { item.classList.toggle("active",item === button); });
         renderBooks();
-        booksPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
       });
     });
   </script>
