@@ -79,11 +79,11 @@ if(chapter.sourcePages){const source=document.createElement("p");source.style.cs
 detail.classList.remove("hidden");detail.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
 if(course){
-document.getElementById("bookIntro").textContent="درس‌نامهٔ فصل‌به‌فصل، تیترهای آموزشی، مثال‌های کاربردی و نکات تحلیلی "+course.name;
+document.getElementById("bookIntro").textContent=(course.unitLabel==="درس"?"درس‌نامهٔ درس‌به‌درس، تیترهای آموزشی، مثال‌های کاربردی و نکات تکمیلی ":"درس‌نامهٔ فصل‌به‌فصل، تیترهای آموزشی، مثال‌های کاربردی و نکات تحلیلی ")+course.name;
 if(course.edition){const meta=document.createElement("div");meta.className="note";meta.textContent=course.edition+" · "+course.sourcePageNote;document.querySelector(".course-breadcrumb").after(meta);}
 course.chapters.forEach((chapter,index)=>{
 const button=document.createElement("button");button.type="button";button.className="chapter-btn";
-button.innerHTML="<span>فصل "+(index+1)+" · "+chapter.title+"</span><small>"+chapter.topics.length+" تیتر آموزشی · مشاهدهٔ توضیحات</small>";
+button.innerHTML="<span>"+(course.unitLabel || "فصل")+" "+(index+1)+" · "+chapter.title+"</span><small>"+chapter.topics.length+" تیتر آموزشی · مشاهدهٔ توضیحات</small>";
 button.addEventListener("click",()=>{document.querySelectorAll(".chapter-btn").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderDetail(chapter,index)});
 chapterList.appendChild(button);
 });
