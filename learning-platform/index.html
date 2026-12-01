@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ff">
+  <meta name="description" content="نمونه اولیه سامانه آموزشی از پایه اول تا دوازدهم">
+  <title>راهِ دانش | انتخاب پایه و کتاب درسی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #252344;
+      --muted: #77758f;
+      --purple: #7765df;
+      --blue: #5a9ee8;
+      --pink: #e78cb9;
+      --mint: #65bda9;
+      --paper: rgba(255,255,255,.82);
+      --line: #e9e6f4;
+      --shadow: 0 18px 55px rgba(62, 53, 117, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(231,140,185,.18), transparent 28rem),
+        radial-gradient(circle at 92% 18%, rgba(90,158,232,.16), transparent 30rem),
+        linear-gradient(160deg, #faf9ff 0%, #f3f7ff 55%, #fff8fc 100%);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, calc(100% - 32px)); margin-inline: auto; }
+    .topbar { padding: 22px 0 12px; }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 13px 17px; border: 1px solid rgba(255,255,255,.9);
+      border-radius: 22px; background: rgba(255,255,255,.7);
+      box-shadow: 0 8px 30px rgba(64,58,115,.06); backdrop-filter: blur(14px);
+    }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:900; }
+    .brand-mark {
+      display:grid; place-items:center; width:43px; height:43px; border-radius:15px;
+      color:white; font-size:23px; background:linear-gradient(135deg,var(--purple),#9d8df1 55%,var(--pink));
+      box-shadow:0 7px 17px rgba(119,101,223,.22);
+    }
+    .brand small { display:block; font-size:11px; color:var(--muted); font-weight:500; margin-top:1px; }
+    .nav-tag { font-size:12px; color:#6559a9; background:#f0edff; padding:8px 13px; border-radius:999px; font-weight:700; }
+    main { padding: 38px 0 70px; }
+    .hero { text-align:center; max-width:760px; margin:0 auto 34px; }
+    .eyebrow {
+      display:inline-flex; align-items:center; gap:8px; padding:7px 13px; border-radius:999px;
+      color:#6659b4; background:#efedff; font-size:12px; font-weight:700;
+    }
+    .eyebrow span { width:7px; height:7px; border-radius:50%; background:var(--mint); box-shadow:0 0 0 4px #dff4ee; }
+    h1 { margin:17px 0 10px; font-size:clamp(31px,5vw,51px); line-height:1.55; letter-spacing:-1.3px; font-weight:900; }
+    .gradient { color:var(--purple); background:linear-gradient(90deg,#6e62d7,#529cd9,#d779a9); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero p { margin:0 auto; max-width:610px; color:var(--muted); line-height:2.1; font-size:14px; }
+    .stats { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .stats span { color:#716d8a; background:rgba(255,255,255,.75); border:1px solid #eeebf7; border-radius:12px; padding:7px 12px; font-size:11px; font-weight:700; }
+    .panel {
+      background:var(--paper); border:1px solid rgba(255,255,255,.95); border-radius:26px;
+      padding:clamp(20px,4vw,31px); box-shadow:var(--shadow); backdrop-filter:blur(12px);
+      margin-top:18px;
+    }
+    .section-heading { display:flex; align-items:flex-start; gap:13px; margin-bottom:20px; }
+    .step {
+      display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px;
+      border-radius:13px; background:#efedff; color:var(--purple); font-weight:900;
+    }
+    .section-heading h2 { font-size:18px; margin:0 0 4px; font-weight:800; }
+    .section-heading p { margin:0; color:var(--muted); font-size:12px; line-height:1.9; }
+    .grade-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; }
+    .grade-btn {
+      min-height:76px; border:1px solid var(--line); border-radius:17px; cursor:pointer;
+      background:white; color:var(--ink); font:700 13px "Vazirmatn",Tahoma,sans-serif;
+      transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
+    }
+    .grade-btn small { display:block; color:#9692aa; font-size:10px; font-weight:500; margin-top:4px; }
+    .grade-btn:hover { transform:translateY(-3px); border-color:#c8c0f1; box-shadow:0 8px 20px rgba(91,79,167,.09); }
+    .grade-btn.active { color:#5f51c2; background:#f2efff; border:2px solid #9588e7; box-shadow:0 7px 18px rgba(119,101,223,.12); }
+    .grade-btn.active small { color:#776bc4; }
+    .hidden { display:none !important; }
+    .branch-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .branch-btn {
+      display:flex; align-items:center; gap:13px; text-align:right; min-height:86px;
+      padding:15px; border:1px solid var(--line); border-radius:18px; cursor:pointer;
+      background:#fff; color:var(--ink); font:700 13px "Vazirmatn",Tahoma,sans-serif;
+      transition:transform .18s,border-color .18s,background .18s;
+    }
+    .branch-btn:hover { transform:translateY(-3px); border-color:#c8c0f1; }
+    .branch-btn.active { background:#f3f0ff; border:2px solid #9588e7; color:#5f51c2; }
+    .branch-icon { display:grid; place-items:center; width:42px; height:42px; flex:0 0 42px; border-radius:14px; font-size:21px; background:#f2f0ff; }
+    .branch-btn small { display:block; color:var(--muted); font-size:10px; font-weight:500; margin-top:3px; }
+    .books-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+    .books-head h2 { margin:0; font-size:19px; }
+    .selection-chip { color:#6256b4; background:#f0edff; border-radius:999px; padding:7px 12px; font-size:11px; font-weight:700; }
+    .book-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+    .book-card {
+      display:flex; align-items:center; gap:12px; padding:14px; border:1px solid #eeeaf6;
+      border-radius:17px; background:#fff; min-height:76px;
+    }
+    .book-icon { display:grid; place-items:center; width:40px; height:40px; flex:0 0 40px; border-radius:13px; font-size:19px; background:#f5f3ff; }
+    .book-card strong { display:block; font-size:12px; font-weight:800; }
+    .book-card small { display:block; color:#9894aa; font-size:10px; margin-top:4px; }
+    .note {
+      margin-top:17px; padding:13px 15px; border-radius:15px; color:#716d87;
+      background:#f8f6ff; font-size:11px; line-height:2;
+    }
+    .official-link {
+      display:inline-flex; align-items:center; gap:8px; margin-top:15px; text-decoration:none;
+      color:white; background:linear-gradient(105deg,#7464d9,#659cdb); border-radius:13px;
+      padding:11px 16px; font-size:12px; font-weight:800; box-shadow:0 7px 17px rgba(105,112,207,.18);
+      transition:transform .2s,box-shadow .2s;
+    }
+    .official-link:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(105,112,207,.25); }
+    .empty-state { text-align:center; color:var(--muted); padding:25px 10px; font-size:13px; line-height:2; }
+    footer { padding:0 0 28px; text-align:center; color:#9995aa; font-size:11px; }
+    footer b { color:#877bd0; }
+    @media (max-width:760px) {
+      .grade-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      .book-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+    @media (max-width:520px) {
+      .wrap { width:calc(100% - 22px); }
+      .topbar { padding-top:11px; }
+      .nav { border-radius:17px; padding:10px 12px; }
+      main { padding-top:29px; }
+      .grade-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+      .grade-btn { min-height:68px; font-size:12px; }
+      .branch-grid { grid-template-columns:1fr; }
+      .branch-btn { min-height:72px; }
+      .book-grid { grid-template-columns:1fr; }
+      .panel { border-radius:21px; padding:18px 14px; }
+      h1 { letter-spacing:-.7px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar wrap">
+    <nav class="nav" aria-label="منوی اصلی">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div>راهِ دانش<small>همراه یادگیری، از اول تا دوازدهم</small></div>
+      </div>
+      <span class="nav-tag">نسخهٔ آزمایشی ۰.۱</span>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span></span> قدم اول برای یادگیری بهتر</div>
+      <h1>مسیر درسی خودت را<br><span class="gradient">انتخاب کن!</span></h1>
+      <p>پایه‌ات را مشخص کن تا کتاب‌های درسی مربوط به خودت را ببینی. در پایه‌های دهم تا دوازدهم، رشته‌ات را هم انتخاب کن.</p>
+      <div class="stats">
+        <span>۱۲ پایه تحصیلی</span>
+        <span>۳ رشتهٔ نظری</span>
+        <span>طراحی ساده و دانش‌آموزپسند</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="grade-title">
+      <div class="section-heading">
+        <div class="step">۱</div>
+        <div>
+          <h2 id="grade-title">پایهٔ تحصیلی‌ات را انتخاب کن</h2>
+          <p>از پایهٔ اول ابتدایی تا پایهٔ دوازدهم</p>
+        </div>
+      </div>
+      <div class="grade-grid" id="gradeGrid">
+        <button class="grade-btn" type="button" data-grade="1">اول<small>ابتدایی</small></button>
+        <button class="grade-btn" type="button" data-grade="2">دوم<small>ابتدایی</small></button>
+        <button class="grade-btn" type="button" data-grade="3">سوم<small>ابتدایی</small></button>
+        <button class="grade-btn" type="button" data-grade="4">چهارم<small>ابتدایی</small></button>
+        <button class="grade-btn" type="button" data-grade="5">پنجم<small>ابتدایی</small></button>
+        <button class="grade-btn" type="button" data-grade="6">ششم<small>ابتدایی</small></button>
+        <button class="grade-btn" type="button" data-grade="7">هفتم<small>متوسطهٔ اول</small></button>
+        <button class="grade-btn" type="button" data-grade="8">هشتم<small>متوسطهٔ اول</small></button>
+        <button class="grade-btn" type="button" data-grade="9">نهم<small>متوسطهٔ اول</small></button>
+        <button class="grade-btn" type="button" data-grade="10">دهم<small>متوسطهٔ دوم</small></button>
+        <button class="grade-btn" type="button" data-grade="11">یازدهم<small>متوسطهٔ دوم</small></button>
+        <button class="grade-btn" type="button" data-grade="12">دوازدهم<small>متوسطهٔ دوم</small></button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="branchPanel" aria-labelledby="branch-title">
+      <div class="section-heading">
+        <div class="step">۲</div>
+        <div>
+          <h2 id="branch-title">رشته‌ات را انتخاب کن</h2>
+          <p>این انتخاب برای پایه‌های دهم، یازدهم و دوازدهم لازم است.</p>
+        </div>
+      </div>
+      <div class="branch-grid">
+        <button class="branch-btn" type="button" data-branch="experimental">
+          <span class="branch-icon">🧬</span><span>علوم تجربی<small>زیست‌شناسی، شیمی، فیزیک و ریاضی</small></span>
+        </button>
+        <button class="branch-btn" type="button" data-branch="math">
+          <span class="branch-icon">📐</span><span>ریاضی و فیزیک<small>ریاضی، هندسه، فیزیک و شیمی</small></span>
+        </button>
+        <button class="branch-btn" type="button" data-branch="humanities">
+          <span class="branch-icon">📚</span><span>علوم انسانی<small>تاریخ، جامعه‌شناسی، ادبیات و فلسفه</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="booksPanel" aria-labelledby="books-title" aria-live="polite">
+      <div class="books-head">
+        <h2 id="books-title">کتاب‌های درسی</h2>
+        <span class="selection-chip" id="selectionChip"></span>
+      </div>
+      <div class="book-grid" id="bookGrid"></div>
+      <div class="note">
+        توجه: این نسخه، نمونهٔ اولیهٔ انتخاب پایه و رشته است. عنوان‌های نمایش‌داده‌شده برای آزمایش ساختار سایت هستند و فهرست کامل و نهایی هر پایه باید با نسخهٔ رسمی همان سال تحصیلی تطبیق داده شود. فایل کتاب‌ها را فعلاً در سایت خودمان کپی نمی‌کنیم.
+      </div>
+      <a class="official-link" href="https://chap.sch.ir/" target="_blank" rel="noopener noreferrer">رفتن به پایگاه رسمی کتاب‌های درسی <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="panel" id="emptyPanel">
+      <div class="empty-state">هنوز پایه‌ای انتخاب نکرده‌ای!<br>از بخش بالا یکی از پایه‌ها را انتخاب کن تا مرحلهٔ بعد نمایش داده شود. 🌱</div>
+    </section>
+  </main>
+
+  <footer class="wrap">ساخته‌شده برای یک مسیر یادگیری بهتر <b>✦</b> راهِ دانش</footer>
+
+  <script>
+    const gradeNames = {
+      1:"اول", 2:"دوم", 3:"سوم", 4:"چهارم", 5:"پنجم", 6:"ششم",
+      7:"هفتم", 8:"هشتم", 9:"نهم", 10:"دهم", 11:"یازدهم", 12:"دوازدهم"
+    };
+    const branchNames = {
+      experimental:"علوم تجربی",
+      math:"ریاضی و فیزیک",
+      humanities:"علوم انسانی"
+    };
+    const icons = ["📘","✏️","🧮","🔬","🌍","🗣️","📖","🧪","📐","🧠","📝","🎨"];
+    const branchBooks = {
+      experimental: {
+        10:["زیست‌شناسی ۱","شیمی ۱","فیزیک ۱","ریاضی ۱","آزمایشگاه علوم تجربی ۱"],
+        11:["زیست‌شناسی ۲","شیمی ۲","فیزیک ۲","ریاضی ۲","آزمایشگاه علوم تجربی ۲"],
+        12:["زیست‌شناسی ۳","شیمی ۳","فیزیک ۳","ریاضی ۳"]
+      },
+      math: {
+        10:["ریاضی ۱","هندسه ۱","فیزیک ۱","شیمی ۱","آزمایشگاه علوم تجربی ۱"],
+        11:["حسابان ۱","هندسه ۲","آمار و احتمال","فیزیک ۲","شیمی ۲"],
+        12:["حسابان ۲","هندسه ۳","گسسته","فیزیک ۳","شیمی ۳"]
+      },
+      humanities: {
+        10:["علوم و فنون ادبی ۱","جامعه‌شناسی ۱","منطق","اقتصاد","تاریخ ۱","جغرافیای ایران","ریاضی و آمار ۱"],
+        11:["علوم و فنون ادبی ۲","جامعه‌شناسی ۲","روان‌شناسی","فلسفه ۱","تاریخ ۲","جغرافیا ۲","ریاضی و آمار ۲"],
+        12:["علوم و فنون ادبی ۳","جامعه‌شناسی ۳","فلسفه ۲","تاریخ ۳","جغرافیا ۳","ریاضی و آمار ۳"]
+      }
+    };
+    let selectedGrade = null;
+    let selectedBranch = null;
+
+    const gradeButtons = Array.from(document.querySelectorAll(".grade-btn"));
+    const branchButtons = Array.from(document.querySelectorAll(".branch-btn"));
+    const branchPanel = document.getElementById("branchPanel");
+    const booksPanel = document.getElementById("booksPanel");
+    const emptyPanel = document.getElementById("emptyPanel");
+    const bookGrid = document.getElementById("bookGrid");
+    const selectionChip = document.getElementById("selectionChip");
+
+    function generalBooks(grade) {
+      if (grade <= 6) {
+        const books = ["فارسی","نگارش فارسی","ریاضی","علوم تجربی","قرآن","هدیه‌های آسمان"];
+        if (grade >= 3) books.push("مطالعات اجتماعی");
+        return books;
+      }
+      if (grade <= 9) {
+        return ["فارسی","نگارش","ریاضی","علوم تجربی","عربی","زبان انگلیسی","قرآن","پیام‌های آسمان","مطالعات اجتماعی","فرهنگ و هنر","کار و فناوری"];
+      }
+      const suffix = grade - 9;
+      return ["فارسی " + suffix,"نگارش " + suffix,"عربی، زبان قرآن " + suffix,"دین و زندگی " + suffix,"زبان انگلیسی " + suffix];
+    }
+
+    function bookIcon(index, title) {
+      if (title.includes("ریاضی") || title.includes("هندسه") || title.includes("حسابان") || title.includes("آمار")) return "📐";
+      if (title.includes("علوم") || title.includes("زیست") || title.includes("شیمی") || title.includes("فیزیک")) return "🔬";
+      if (title.includes("فارسی") || title.includes("ادبی") || title.includes("نگارش")) return "📚";
+      if (title.includes("عربی") || title.includes("انگلیسی")) return "🗣️";
+      if (title.includes("تاریخ") || title.includes("جغرافیا") || title.includes("اجتماعی")) return "🌍";
+      return icons[index % icons.length];
+    }
+
+    function renderBooks() {
+      if (!selectedGrade) return;
+      let books = [];
+      if (selectedGrade <= 9) {
+        books = generalBooks(selectedGrade);
+      } else {
+        const common = generalBooks(selectedGrade);
+        const specialized = branchBooks[selectedBranch][selectedGrade] || [];
+        books = common.concat(specialized);
+      }
+      const gradeLabel = "پایهٔ " + gradeNames[selectedGrade];
+      selectionChip.textContent = selectedGrade >= 10 ? gradeLabel + " | " + branchNames[selectedBranch] : gradeLabel;
+      bookGrid.innerHTML = "";
+      books.forEach(function(title,index) {
+        const card = document.createElement("article");
+        card.className = "book-card";
+        const icon = document.createElement("span");
+        icon.className = "book-icon";
+        icon.setAttribute("aria-hidden","true");
+        icon.textContent = bookIcon(index,title);
+        const info = document.createElement("span");
+        const strong = document.createElement("strong");
+        strong.textContent = title;
+        const small = document.createElement("small");
+        small.textContent = "عنوان نمونهٔ کتاب درسی";
+        info.appendChild(strong);
+        info.appendChild(small);
+        card.appendChild(icon);
+        card.appendChild(info);
+        bookGrid.appendChild(card);
+      });
+      booksPanel.classList.remove("hidden");
+      emptyPanel.classList.add("hidden");
+    }
+
+    gradeButtons.forEach(function(button) {
+      button.addEventListener("click", function() {
+        selectedGrade = Number(button.dataset.grade);
+        selectedBranch = null;
+        gradeButtons.forEach(function(item) { item.classList.toggle("active", item === button); });
+        branchButtons.forEach(function(item) { item.classList.remove("active"); });
+        if (selectedGrade >= 10) {
+          branchPanel.classList.remove("hidden");
+          booksPanel.classList.add("hidden");
+          emptyPanel.classList.add("hidden");
+          branchPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+        } else {
+          branchPanel.classList.add("hidden");
+          renderBooks();
+          booksPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+        }
+      });
+    });
+
+    branchButtons.forEach(function(button) {
+      button.addEventListener("click", function() {
+        if (!selectedGrade || selectedGrade < 10) return;
+        selectedBranch = button.dataset.branch;
+        branchButtons.forEach(function(item) { item.classList.toggle("active",item === button); });
+        renderBooks();
+        booksPanel.scrollIntoView({behavior:"smooth",block:"nearest"});
+      });
+    });
+  </script>
+</body>
+</html>
