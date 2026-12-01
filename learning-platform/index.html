@@ -11,15 +11,41 @@
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #252344;
-      --muted: #77758f;
-      --purple: #7765df;
-      --blue: #5a9ee8;
-      --pink: #e78cb9;
-      --mint: #65bda9;
-      --paper: rgba(255,255,255,.82);
-      --line: #e9e6f4;
-      --shadow: 0 18px 55px rgba(62, 53, 117, .09);
+      --ink: #252344; --muted: #77758f; --purple: #7765df; --blue: #5a9ee8;
+      --pink: #e78cb9; --mint: #65bda9; --paper: rgba(255,255,255,.82);
+      --card: #ffffff; --line: #e9e6f4; --bg-1: #faf9ff; --bg-2: #f3f7ff;
+      --glow-a: rgba(231,140,185,.18); --glow-b: rgba(90,158,232,.16);
+      --soft: #f8f6ff; --shadow: 0 18px 55px rgba(62, 53, 117, .09);
+    }
+    :root[data-theme="dark"] {
+      --ink:#f3f0ff; --muted:#c0bbd4; --paper:rgba(35,32,55,.88); --card:#292640;
+      --line:rgba(255,255,255,.13); --bg-1:#171526; --bg-2:#211d36;
+      --glow-a:rgba(140,90,210,.17); --glow-b:rgba(70,140,210,.15);
+      --soft:#302a49; --shadow:0 18px 55px rgba(0,0,0,.22);
+    }
+    :root[data-theme="blue"] {
+      --ink:#20364f; --muted:#647d98; --paper:rgba(245,250,255,.88); --card:#fafdff;
+      --line:#dce9f7; --bg-1:#eaf4ff; --bg-2:#dceeff;
+      --glow-a:rgba(83,159,230,.2); --glow-b:rgba(93,201,220,.17);
+      --soft:#eaf4ff;
+    }
+    :root[data-theme="red"] {
+      --ink:#492a35; --muted:#876471; --paper:rgba(255,248,248,.9); --card:#fffdfd;
+      --line:#f1dfe3; --bg-1:#fff1f1; --bg-2:#fbe2e4;
+      --glow-a:rgba(230,110,130,.18); --glow-b:rgba(242,164,170,.15);
+      --soft:#fff0f1;
+    }
+    :root[data-theme="green"] {
+      --ink:#25443c; --muted:#68857c; --paper:rgba(247,255,251,.9); --card:#fcfffd;
+      --line:#deeee7; --bg-1:#eaf8f1; --bg-2:#ddf0e9;
+      --glow-a:rgba(89,179,139,.18); --glow-b:rgba(122,202,183,.15);
+      --soft:#eef9f3;
+    }
+    :root[data-theme="cream"] {
+      --ink:#443a2d; --muted:#847765; --paper:rgba(255,253,245,.9); --card:#fffef9;
+      --line:#eee8d8; --bg-1:#fbf6e8; --bg-2:#f4ecd8;
+      --glow-a:rgba(226,190,115,.16); --glow-b:rgba(219,165,128,.14);
+      --soft:#f8f1df;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -29,17 +55,17 @@
       color: var(--ink);
       font-family: "Vazirmatn", Tahoma, sans-serif;
       background:
-        radial-gradient(circle at 8% 10%, rgba(231,140,185,.18), transparent 28rem),
-        radial-gradient(circle at 92% 18%, rgba(90,158,232,.16), transparent 30rem),
-        linear-gradient(160deg, #faf9ff 0%, #f3f7ff 55%, #fff8fc 100%);
+        radial-gradient(circle at 8% 10%, var(--glow-a), transparent 28rem),
+        radial-gradient(circle at 92% 18%, var(--glow-b), transparent 30rem),
+        linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
     }
     a { color: inherit; }
     .wrap { width: min(1080px, calc(100% - 32px)); margin-inline: auto; }
     .topbar { padding: 22px 0 12px; }
     .nav {
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      padding: 13px 17px; border: 1px solid rgba(255,255,255,.9);
-      border-radius: 22px; background: rgba(255,255,255,.7);
+      padding: 13px 17px; border: 1px solid var(--line);
+      border-radius: 22px; background: var(--paper);
       box-shadow: 0 8px 30px rgba(64,58,115,.06); backdrop-filter: blur(14px);
     }
     .brand { display:flex; align-items:center; gap:11px; font-weight:900; }
@@ -63,7 +89,7 @@
     .stats { display:flex; justify-content:center; flex-wrap:wrap; gap:9px; margin-top:18px; }
     .stats span { color:#716d8a; background:rgba(255,255,255,.75); border:1px solid #eeebf7; border-radius:12px; padding:7px 12px; font-size:11px; font-weight:700; }
     .panel {
-      background:var(--paper); border:1px solid rgba(255,255,255,.95); border-radius:26px;
+      background:var(--paper); border:1px solid var(--line); border-radius:26px;
       padding:clamp(20px,4vw,31px); box-shadow:var(--shadow); backdrop-filter:blur(12px);
       margin-top:18px;
     }
@@ -77,7 +103,7 @@
     .grade-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; }
     .grade-btn {
       min-height:76px; border:1px solid var(--line); border-radius:17px; cursor:pointer;
-      background:white; color:var(--ink); font:700 13px "Vazirmatn",Tahoma,sans-serif;
+      background:var(--card); color:var(--ink); font:700 13px "Vazirmatn",Tahoma,sans-serif;
       transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
     }
     .grade-btn small { display:block; color:#9692aa; font-size:10px; font-weight:500; margin-top:4px; }
@@ -89,7 +115,7 @@
     .branch-btn {
       display:flex; align-items:center; gap:13px; text-align:right; min-height:86px;
       padding:15px; border:1px solid var(--line); border-radius:18px; cursor:pointer;
-      background:#fff; color:var(--ink); font:700 13px "Vazirmatn",Tahoma,sans-serif;
+      background:var(--card); color:var(--ink); font:700 13px "Vazirmatn",Tahoma,sans-serif;
       transition:transform .18s,border-color .18s,background .18s;
     }
     .branch-btn:hover { transform:translateY(-3px); border-color:#c8c0f1; }
@@ -102,14 +128,16 @@
     .book-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
     .book-card {
       display:flex; align-items:center; gap:12px; padding:14px; border:1px solid #eeeaf6;
-      border-radius:17px; background:#fff; min-height:76px;
+      border-radius:17px; background:var(--card); min-height:76px; cursor:pointer; width:100%; text-align:right;
+      color:var(--ink); font:inherit; transition:transform .18s,border-color .18s,box-shadow .18s;
     }
+    .book-card:hover { transform:translateY(-3px); border-color:#c8c0f1; box-shadow:0 8px 20px rgba(91,79,167,.09); }
     .book-icon { display:grid; place-items:center; width:40px; height:40px; flex:0 0 40px; border-radius:13px; font-size:19px; background:#f5f3ff; }
     .book-card strong { display:block; font-size:12px; font-weight:800; }
     .book-card small { display:block; color:#9894aa; font-size:10px; margin-top:4px; }
     .note {
       margin-top:17px; padding:13px 15px; border-radius:15px; color:#716d87;
-      background:#f8f6ff; font-size:11px; line-height:2;
+      background:var(--soft); font-size:11px; line-height:2;
     }
     .official-link {
       display:inline-flex; align-items:center; gap:8px; margin-top:15px; text-decoration:none;
@@ -119,7 +147,29 @@
     }
     .official-link:hover { transform:translateY(-2px); box-shadow:0 10px 22px rgba(105,112,207,.25); }
     .empty-state { text-align:center; color:var(--muted); padding:25px 10px; font-size:13px; line-height:2; }
-    footer { padding:0 0 28px; text-align:center; color:#9995aa; font-size:11px; }
+
+    .theme-picker { margin:22px auto 0; max-width:760px; padding:14px 16px; border:1px solid var(--line); border-radius:18px; background:var(--paper); text-align:right; }
+    .theme-picker-title { font-size:12px; font-weight:800; margin-bottom:11px; color:var(--ink); }
+    .theme-options { display:flex; flex-wrap:wrap; gap:9px; }
+    .theme-option { display:flex; align-items:center; gap:7px; padding:7px 10px; border:1px solid var(--line); border-radius:999px; background:var(--card); color:var(--ink); cursor:pointer; font:600 11px "Vazirmatn",Tahoma,sans-serif; }
+    .theme-option[aria-pressed="true"] { border:2px solid var(--purple); padding:6px 9px; box-shadow:0 0 0 3px rgba(119,101,223,.1); }
+    .theme-dot { width:16px; height:16px; display:inline-block; border-radius:50%; border:1px solid rgba(0,0,0,.12); }
+    .chapter-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+    .chapter-btn { text-align:right; padding:14px 15px; border:1px solid var(--line); border-radius:15px; background:var(--card); color:var(--ink); cursor:pointer; font:700 12px "Vazirmatn",Tahoma,sans-serif; transition:transform .18s,border-color .18s; }
+    .chapter-btn:hover,.chapter-btn.active { transform:translateY(-2px); border-color:var(--purple); }
+    .chapter-btn small { display:block; font-size:10px; font-weight:500; color:var(--muted); margin-top:4px; }
+    .chapter-detail { margin-top:18px; padding:19px; border-radius:18px; border:1px solid var(--line); background:var(--soft); }
+    .chapter-detail h3 { margin:0 0 12px; font-size:17px; }
+    .chapter-detail h4 { font-size:13px; margin:17px 0 8px; }
+    .chapter-detail p { font-size:12px; color:var(--ink); line-height:2.1; margin:0; }
+    .chapter-detail ul { margin:0; padding-right:20px; color:var(--ink); font-size:12px; line-height:2.2; }
+    .advanced-note { margin-top:15px; padding:13px 14px; border-right:4px solid var(--purple); border-radius:12px; background:var(--card); }
+    .advanced-note strong { display:block; color:var(--purple); font-size:12px; margin-bottom:5px; }
+    .advanced-note p { color:var(--muted); }
+    .back-btn { margin-top:14px; border:1px solid var(--line); border-radius:12px; padding:9px 13px; background:var(--card); color:var(--ink); cursor:pointer; font:700 11px "Vazirmatn",Tahoma,sans-serif; }
+    @media (max-width:520px) { .chapter-grid { grid-template-columns:1fr; } .theme-options { gap:7px; } }
+
+    footer { padding:0 0 28px; text-align:center; color:var(--muted); font-size:11px; }
     footer b { color:#877bd0; }
     @media (max-width:760px) {
       .grade-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
@@ -164,6 +214,17 @@
         <span>۳ رشتهٔ نظری</span>
         <span>طراحی ساده و دانش‌آموزپسند</span>
       </div>
+      <section class="theme-picker" aria-label="تنظیم رنگ پس‌زمینه">
+        <div class="theme-picker-title">رنگ پس‌زمینه را انتخاب کن</div>
+        <div class="theme-options">
+          <button type="button" class="theme-option" data-theme-choice="light" aria-pressed="true"><i class="theme-dot" style="background:#fff"></i> سفید</button>
+          <button type="button" class="theme-option" data-theme-choice="dark" aria-pressed="false"><i class="theme-dot" style="background:#242238"></i> مشکی</button>
+          <button type="button" class="theme-option" data-theme-choice="blue" aria-pressed="false"><i class="theme-dot" style="background:#8fc5f3"></i> آبی</button>
+          <button type="button" class="theme-option" data-theme-choice="red" aria-pressed="false"><i class="theme-dot" style="background:#e99aa2"></i> قرمز</button>
+          <button type="button" class="theme-option" data-theme-choice="green" aria-pressed="false"><i class="theme-dot" style="background:#8ac6a9"></i> سبز</button>
+          <button type="button" class="theme-option" data-theme-choice="cream" aria-pressed="false"><i class="theme-dot" style="background:#e9d8a8"></i> کرم</button>
+        </div>
+      </section>
     </section>
 
     <section class="panel" aria-labelledby="grade-title">
@@ -223,6 +284,18 @@
       <a class="official-link" href="https://chap.sch.ir/" target="_blank" rel="noopener noreferrer">رفتن به پایگاه رسمی کتاب‌های درسی <span aria-hidden="true">↗</span></a>
     </section>
 
+
+    <section class="panel hidden" id="chaptersPanel" aria-labelledby="chapters-title">
+      <div class="books-head">
+        <h2 id="chapters-title">فصل‌ها و آموزش درس</h2>
+        <span class="selection-chip" id="courseChip"></span>
+      </div>
+      <p style="color:var(--muted);font-size:12px;line-height:2;margin:0">برای دیدن تیترها و توضیح آموزشی، یکی از فصل‌ها را انتخاب کن.</p>
+      <div class="chapter-grid" id="chapterList"></div>
+      <article class="chapter-detail hidden" id="chapterDetail" aria-live="polite"></article>
+      <button class="back-btn" type="button" id="backToBooks">← بازگشت به فهرست کتاب‌ها</button>
+    </section>
+
     <section class="panel" id="emptyPanel">
       <div class="empty-state">هنوز پایه‌ای انتخاب نکرده‌ای!<br>از بخش بالا یکی از پایه‌ها را انتخاب کن تا مرحلهٔ بعد نمایش داده شود. 🌱</div>
     </section>
@@ -268,6 +341,33 @@
     const emptyPanel = document.getElementById("emptyPanel");
     const bookGrid = document.getElementById("bookGrid");
     const selectionChip = document.getElementById("selectionChip");
+    const chaptersPanel = document.getElementById("chaptersPanel");
+    const courseChip = document.getElementById("courseChip");
+    const chapterList = document.getElementById("chapterList");
+    const chapterDetail = document.getElementById("chapterDetail");
+    document.getElementById("backToBooks").addEventListener("click", function() {
+      chaptersPanel.classList.add("hidden");
+      booksPanel.classList.remove("hidden");
+      booksPanel.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+
+    const themeButtons = Array.from(document.querySelectorAll("[data-theme-choice]"));
+    const validThemes = ["light","dark","blue","red","green","cream"];
+    function applyTheme(theme) {
+      if (!validThemes.includes(theme)) theme = "light";
+      document.documentElement.dataset.theme = theme;
+      themeButtons.forEach(function(button) {
+        button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
+      });
+      try { localStorage.setItem("rah-danesh-theme",theme); } catch (error) {}
+    }
+    themeButtons.forEach(function(button) {
+      button.addEventListener("click",function() { applyTheme(button.dataset.themeChoice); });
+    });
+    try {
+      const savedTheme = localStorage.getItem("rah-danesh-theme");
+      applyTheme(savedTheme || "light");
+    } catch (error) { applyTheme("light"); }
 
     function generalBooks(grade) {
       if (grade <= 6) {
@@ -291,6 +391,44 @@
       return icons[index % icons.length];
     }
 
+
+    const courseContent = {
+      "8-math": {
+        name: "ریاضی هشتم",
+        chapters: [
+          {title:"عددهای صحیح و گویا", topics:["یادآوری عددهای صحیح","معرفی عددهای گویا","جمع و تفریق عددهای گویا","ضرب و تقسیم عددهای گویا"], explanation:"عددهای گویا را می‌توان به شکل کسرِ دو عدد صحیح نوشت، به شرط آن‌که مخرج صفر نباشد. برای محاسبهٔ جمع و تفریق، ابتدا مخرج مشترک می‌گیریم؛ در ضرب، صورت‌ها و مخرج‌ها در هم ضرب می‌شوند و در تقسیم، کسر دوم را معکوس می‌کنیم.", advanced:"در سؤال‌های چالشی، فقط به ظاهر کسرها نگاه نکن: علامت، قدرمطلق و جایگاه عدد روی محور را بررسی کن. برای مقایسهٔ دو کسر منفی، گاهی تبدیل به مخرج مشترک یا بررسی فاصله از صفر راه مطمئن‌تری است."},
+          {title:"عددهای اول", topics:["یادآوری عددهای اول","تعیین عددهای اول"], explanation:"عدد اول، عدد طبیعی بزرگ‌تر از ۱ است که دقیقاً دو شمارندهٔ مثبت دارد: ۱ و خودش. عددی که بیش از دو شمارنده داشته باشد مرکب است؛ عدد ۱ نه اول است و نه مرکب.", advanced:"برای تشخیص اول بودن یک عدد، کافی است مقسوم‌علیه‌های اول تا جذر آن را بررسی کنی. در مسائل ترکیبی، تجزیه به عوامل اول می‌تواند الگوی شمارنده‌ها و بخش‌پذیری را آشکار کند."},
+          {title:"چندضلعی‌ها", topics:["چندضلعی‌ها و تقارن","توازی و تعامد","چهارضلعی‌ها","زاویه‌های داخلی","زاویه‌های خارجی"], explanation:"چندضلعی از پاره‌خط‌هایی ساخته می‌شود که یک خط شکستهٔ بسته تشکیل می‌دهند. ویژگی‌هایی مانند تعداد ضلع‌ها، تقارن، موازی یا عمود بودن ضلع‌ها و اندازهٔ زاویه‌ها به دسته‌بندی شکل‌ها کمک می‌کنند.", advanced:"یک چندضلعی محدب n ضلعی را می‌توان از یک رأس به n−2 مثلث تقسیم کرد؛ از همین راه مجموع زاویه‌های داخلی به دست می‌آید. در مسائل ترکیبی، شکل کمکی رسم کن و رابطه‌های موازی و زاویه‌ها را مرحله‌به‌مرحله ثبت کن."},
+          {title:"جبر و معادله", topics:["ساده کردن عبارت‌های جبری","پیدا کردن مقدار یک عبارت جبری","تجزیهٔ عبارت‌های جبری","معادله"], explanation:"در عبارت جبری، حروف نمایندهٔ عددهای نامعلوم یا متغیرند. جمله‌های هم‌نوع را می‌توان با جمع ضرایب ساده کرد. معادله تساوی‌ای است که مقدار مجهول باید آن را درست کند؛ با انجام عمل یکسان روی دو طرف، مقدار مجهول را پیدا می‌کنیم.", advanced:"پس از حل معادله، جواب را در معادلهٔ اولیه جای‌گذاری کن. در مسائل متنی، قبل از محاسبه مشخص کن مجهول دقیقاً چه چیزی را نشان می‌دهد و واحد آن چیست."},
+          {title:"بردار و مختصات", topics:["جمع بردارها","ضرب عدد در بردار","بردارهای واحد مختصات"], explanation:"بردار کمیتی جهت‌دار است و هم اندازه و هم جهت دارد. در دستگاه مختصات، بردار را می‌توان با مؤلفه‌های افقی و عمودی نمایش داد؛ جمع بردارها با جمع مؤلفه‌های متناظر انجام می‌شود.", advanced:"به جای حفظ شکل، مؤلفه‌ها را جداگانه دنبال کن. اگر یک بردار با عدد منفی ضرب شود، اندازه‌اش در قدرمطلق آن عدد ضرب و جهتش برعکس می‌شود."},
+          {title:"مثلث", topics:["رابطهٔ فیثاغورس","شکل‌های هم‌نهشت","مثلث‌های هم‌نهشت","هم‌نهشتی مثلث‌های قائم‌الزاویه"], explanation:"در مثلث قائم‌الزاویه، مربع طول وتر برابر مجموع مربع طول دو ضلع قائم است. دو شکل هم‌نهشت‌اند اگر بتوان آن‌ها را بر هم منطبق کرد؛ یعنی اندازه و شکل یکسان داشته باشند.", advanced:"در مسئله‌های چندمرحله‌ای، ابتدا قائم بودن مثلث را ثابت کن و سپس سراغ فیثاغورس برو. برای هم‌نهشتی، فقط اطلاعات لازم را جمع کن و مراقب باش ضلع یا زاویهٔ متناظر را اشتباه نگیری."},
+          {title:"توان و جذر", topics:["توان","تقسیم عددهای توان‌دار","جذر تقریبی","نمایش اعداد رادیکالی روی محور اعداد","خواص ضرب و تقسیم رادیکال‌ها"], explanation:"توان روشی فشرده برای نمایش ضرب تکراری یک عدد در خودش است. جذر دومِ یک عدد نامنفی، عددی نامنفی است که مربع آن عدد اولیه می‌شود. برای تخمین جذر می‌توان مربع‌های کامل نزدیک را پیدا کرد.", advanced:"پیش از استفاده از قوانین توان، پایه‌ها را بررسی کن؛ قانون‌های توان برای پایه‌های یکسان شکل ساده‌تری دارند. در تخمین جذر، بازه‌ای بین دو مربع کامل پیدا کن و سپس مقدار تقریبی را محدودتر کن."},
+          {title:"آمار و احتمال", topics:["دسته‌بندی داده‌ها","میانگین داده‌ها","احتمال یا اندازه‌گیری شانس","بررسی حالت‌های ممکن"], explanation:"آمار به گردآوری، سازمان‌دهی و تفسیر داده‌ها کمک می‌کند. میانگین از تقسیم مجموع داده‌ها بر تعداد آن‌ها به دست می‌آید. احتمال در حالت‌های هم‌شانس، نسبت تعداد حالت‌های مطلوب به تعداد کل حالت‌های ممکن است.", advanced:"قبل از محاسبهٔ احتمال، فضای نمونه را کامل و بدون تکرار بنویس. اگر حالت‌ها هم‌شانس نیستند، نسبت سادهٔ شمارش حالت‌ها لزوماً احتمال درست را نمی‌دهد."},
+          {title:"دایره", topics:["خط و دایره","زاویه‌های مرکزی","زاویه‌های محاطی"], explanation:"دایره مجموعهٔ نقاطی است که از یک نقطهٔ ثابت به نام مرکز فاصلهٔ برابر دارند. زاویهٔ مرکزی رأسش در مرکز دایره است و زاویهٔ محاطی رأسش روی محیط قرار دارد؛ هر دو می‌توانند یک کمان را ببینند.", advanced:"در مسائل زاویه‌ای، ابتدا کمان مورد مشاهدهٔ هر زاویه را مشخص کن. زاویهٔ مرکزی و محاطیِ روبه‌روی یک کمان رابطهٔ ثابتی دارند؛ شکل را با علامت‌گذاری دقیق بخوان."}
+        ]
+      },
+      "8-science": {
+        name: "علوم تجربی هشتم",
+        chapters: [
+          {title:"مخلوط و جداسازی مواد", topics:["مادهٔ خالص و مخلوط","مخلوط همگن و ناهمگن","محلول و حلالیت","روش‌های جداسازی"], explanation:"مخلوط از کنار هم قرار گرفتن دو یا چند ماده بدون تشکیل ماده‌ای کاملاً جدید ساخته می‌شود. در مخلوط همگن اجزا یکنواخت‌اند، اما در مخلوط ناهمگن می‌توان تفاوت اجزا را تشخیص داد. روش جداسازی به ویژگی‌هایی مانند اندازهٔ ذره، چگالی، انحلال‌پذیری و نقطهٔ جوش وابسته است.", advanced:"در یک سؤال، اول ویژگی فیزیکی متفاوت اجزا را پیدا کن؛ بعد روشی را انتخاب کن که دقیقاً از همان تفاوت استفاده می‌کند. ممکن است برای جداسازی کامل، ترکیبی از چند روش لازم باشد."},
+          {title:"تغییرهای شیمیایی در خدمت زندگی", topics:["تغییر فیزیکی و شیمیایی","نشانه‌های تغییر شیمیایی","واکنش‌دهنده و فرآورده","نقش تغییرهای شیمیایی در زندگی"], explanation:"در تغییر فیزیکی، جنس ماده عوض نمی‌شود؛ اما در تغییر شیمیایی مواد تازه‌ای با ویژگی‌های متفاوت به وجود می‌آیند. تولید گاز، تغییر رنگ یا آزاد و جذب شدن انرژی می‌تواند نشانهٔ واکنش باشد، ولی باید شواهد را با هم بررسی کرد.", advanced:"به جای تکیه بر یک نشانه، چند شاهد را کنار هم قرار بده. در واکنش شیمیایی، اتم‌ها از بین نمی‌روند؛ آرایش و اتصال آن‌ها تغییر می‌کند."},
+          {title:"از درون اتم چه خبر؟", topics:["ساختار اتم","پروتون، نوترون و الکترون","عدد اتمی و عدد جرمی","یون و ایزوتوپ"], explanation:"اتم از هسته‌ای شامل پروتون و نوترون و الکترون‌هایی پیرامون آن تشکیل شده است. تعداد پروتون‌ها هویت عنصر را تعیین می‌کند. اتم با گرفتن یا از دست دادن الکترون به یون تبدیل می‌شود؛ تغییر تعداد نوترون‌ها می‌تواند ایزوتوپ‌های یک عنصر را بسازد.", advanced:"در هر مسئله، سه شمارش را جداگانه انجام بده: پروتون از عدد اتمی، نوترون از اختلاف عدد جرمی و عدد اتمی، و الکترون از بار یون. تغییر الکترون عنصر را عوض نمی‌کند."},
+          {title:"تنظیم عصبی", topics:["دستگاه عصبی مرکزی و محیطی","نورون و پیام عصبی","مغز و نخاع","پاسخ انعکاسی"], explanation:"دستگاه عصبی اطلاعات را دریافت و پردازش می‌کند و فرمان مناسب را به اندام‌ها می‌فرستد. نورون واحد اصلی این دستگاه است. در پاسخ انعکاسی، مسیر عصبی کوتاه و سریعی باعث واکنش خودکار بدن می‌شود.", advanced:"در یک موقعیت واقعی، مسیر پیام را از گیرنده تا اندام پاسخ‌دهنده رسم کن و نقش نخاع و مغز را مقایسه کن. هر پاسخ سریع الزاماً به معنی تصمیم آگاهانه نیست."},
+          {title:"حس و حرکت", topics:["اندام‌های حسی","دریافت و تفسیر محرک","استخوان و مفصل","ماهیچه و حرکت"], explanation:"گیرنده‌های حسی محرک‌های محیط یا درون بدن را دریافت می‌کنند و پیام را به دستگاه عصبی می‌رسانند. حرکت بدن با همکاری استخوان‌ها، مفصل‌ها و ماهیچه‌ها انجام می‌شود؛ ماهیچه‌ها با انقباض نیرو ایجاد می‌کنند.", advanced:"برای تحلیل حرکت، فقط یک ماهیچه را در نظر نگیر؛ جفت ماهیچه‌های مخالف و نوع مفصل را هم بررسی کن. در حس‌ها نیز تفاوت میان دریافت محرک و تفسیر آن در مغز مهم است."},
+          {title:"تنظیم هورمونی", topics:["غده‌های درون‌ریز","هورمون‌ها و نقش آن‌ها","تنظیم فعالیت اندام‌ها","هماهنگی عصبی و هورمونی"], explanation:"غده‌های درون‌ریز هورمون‌ها را وارد خون می‌کنند. هورمون‌ها پیام‌رسان‌های شیمیایی‌اند و می‌توانند فعالیت اندام‌های هدف را تنظیم کنند. اثر آن‌ها معمولاً کندتر از پیام عصبی آغاز می‌شود، اما ممکن است پایدارتر باشد.", advanced:"برای مقایسهٔ تنظیم عصبی و هورمونی، سرعت، مسیر انتقال پیام و مدت اثر را کنار هم قرار بده. هر هورمون فقط روی سلول‌هایی اثر می‌گذارد که گیرندهٔ مناسب آن را داشته باشند."},
+          {title:"الفبای زیست‌فناوری", topics:["زیست‌فناوری چیست؟","استفاده از جانداران و سلول‌ها","کاربردهای پزشکی و کشاورزی","پیامدها و ملاحظات اخلاقی"], explanation:"زیست‌فناوری از جانداران، سلول‌ها یا فرآورده‌های زیستی برای ساخت محصولات و حل مسئله استفاده می‌کند. نمونه‌هایی از آن در تهیهٔ مواد غذایی، پزشکی، کشاورزی و محیط زیست دیده می‌شود.", advanced:"هر کاربرد را با سه پرسش ارزیابی کن: چه مسئله‌ای را حل می‌کند؟ چه سودی دارد؟ چه محدودیت یا پیامد ناخواسته‌ای ممکن است ایجاد کند؟"},
+          {title:"تولیدمثل در جانداران", topics:["اهمیت تولیدمثل","تولیدمثل غیرجنسی","تولیدمثل جنسی","لقاح و رشد"], explanation:"تولیدمثل باعث تداوم نسل جانداران می‌شود. در تولیدمثل غیرجنسی معمولاً یک والد نقش دارد و فرزندان شباهت ژنتیکی زیادی به او دارند؛ در تولیدمثل جنسی، ترکیب مادهٔ وراثتی والدین تنوع بیشتری ایجاد می‌کند.", advanced:"برای مقایسهٔ دو روش، تعداد والدها، سرعت، تنوع ژنتیکی و شرایط محیطی را بررسی کن. شباهت ظاهری به‌تنهایی معیار کافی برای نتیجه‌گیری ژنتیکی نیست."},
+          {title:"الکتریسیته", topics:["بار الکتریکی","جذب و دفع بارها","مدار الکتریکی","جریان و رسانایی"], explanation:"بارهای الکتریکی می‌توانند مثبت یا منفی باشند؛ بارهای همنام همدیگر را دفع و بارهای ناهمنام همدیگر را جذب می‌کنند. برای عبور جریان در مدار، مسیر رسانای بسته لازم است.", advanced:"در تحلیل مدار، مسیر بسته را دنبال کن و اجزای قطع‌کننده یا رسانا را مشخص کن. پیش از نتیجه‌گیری دربارهٔ روشنایی لامپ‌ها، نوع اتصال و وضعیت کلیدها را بررسی کن."},
+          {title:"مغناطیس", topics:["آهن‌ربا و قطب‌ها","نیروی مغناطیسی","میدان مغناطیسی","کاربرد آهن‌رباها"], explanation:"آهن‌ربا میدان مغناطیسی پیرامون خود ایجاد می‌کند. هر آهن‌ربا دو قطب دارد و اثر مغناطیسی در اطراف آن قابل بررسی است. میدان مغناطیسی زمین نیز در جهت‌یابی قطب‌نما نقش دارد.", advanced:"خطوط میدان را به‌عنوان راهی برای نمایش جهت میدان در نظر بگیر؛ آن‌ها مسیر واقعی حرکت ذره نیستند. نزدیک قطب‌ها، تراکم خطوط نشان‌دهندهٔ میدان قوی‌تر است."},
+          {title:"کانی‌ها", topics:["کانی چیست؟","ویژگی‌های شناسایی کانی","سختی و رنگ خاکه","کاربرد کانی‌ها"], explanation:"کانی ماده‌ای طبیعی و جامد با ترکیب شیمیایی و ساختار بلوری مشخص است. کانی‌ها را می‌توان با ویژگی‌هایی مانند سختی، رنگ خاکه، جلای سطح و رخ شناسایی و مقایسه کرد.", advanced:"برای شناسایی یک نمونه، به رنگ ظاهری اکتفا نکن؛ چند ویژگی مستقل را بررسی کن، چون ناخالصی‌ها ممکن است رنگ کانی را تغییر دهند."},
+          {title:"سنگ‌ها", topics:["سنگ آذرین","سنگ رسوبی","سنگ دگرگونی","چرخهٔ سنگ"], explanation:"سنگ‌ها از یک یا چند کانی تشکیل می‌شوند و بر اساس چگونگی تشکیل به گروه‌های آذرین، رسوبی و دگرگونی تقسیم می‌شوند. مواد زمین در چرخه‌ای طولانی می‌توانند از یک نوع سنگ به نوع دیگر تبدیل شوند.", advanced:"نوع سنگ را از فرایند تشکیل آن تشخیص بده، نه فقط از ظاهر. سرد شدن مواد مذاب، فشرده و سیمانی شدن رسوبات، یا گرما و فشار می‌توانند مسیرهای متفاوتی بسازند."},
+          {title:"هوازدگی", topics:["هوازدگی فیزیکی","هوازدگی شیمیایی","هوازدگی زیستی","عوامل مؤثر بر هوازدگی"], explanation:"هوازدگی به خرد شدن یا تغییر شیمیایی سنگ‌ها در جای خود گفته می‌شود. آب، تغییر دما، هوا و فعالیت جانداران می‌توانند در این فرایند نقش داشته باشند. هوازدگی با فرسایش یکسان نیست؛ فرسایش شامل جابه‌جایی مواد است.", advanced:"در سؤال‌های مفهومی، تفاوت «خرد شدن در محل» و «انتقال ذرات» را مشخص کن. ممکن است هوازدگی و فرسایش پشت سر هم رخ دهند، اما دو فرایند جدا هستند."},
+          {title:"نور و ویژگی‌های آن", topics:["انتشار نور","بازتاب نور","سایه و نیم‌سایه","تشکیل تصویر"], explanation:"نور در محیط یکنواخت به خط راست منتشر می‌شود. برخورد نور با سطح می‌تواند به بازتاب یا جذب منجر شود. شکل و اندازهٔ سایه به اندازهٔ منبع نور، جسم و فاصلهٔ آن‌ها بستگی دارد.", advanced:"برای پیش‌بینی سایه، مسیر پرتوهای مرزی را رسم کن. تغییر فاصلهٔ منبع نور تا جسم می‌تواند اندازهٔ سایه را تغییر دهد."},
+          {title:"شکست نور", topics:["شکست نور","تغییر مسیر پرتو","عدسی و کاربرد آن","تصویر در ابزارهای نوری"], explanation:"هنگامی که نور از یک محیط شفاف به محیط شفاف دیگری وارد می‌شود و سرعت انتشارش تغییر می‌کند، ممکن است مسیر آن خم شود؛ این پدیده شکست نور نام دارد. عدسی‌ها با شکست نور می‌توانند تصویر ایجاد کنند.", advanced:"هنگام رسم پرتو، خط عمود بر سطح را در نقطهٔ ورود مشخص کن. جهت خم‌شدن پرتو را با مقایسهٔ سرعت نور در دو محیط تحلیل کن، نه با حدس از شکل سطح."}
+        ]
+      }
+    };
+
     function renderBooks() {
       if (!selectedGrade) return;
       let books = [];
@@ -305,8 +443,10 @@
       selectionChip.textContent = selectedGrade >= 10 ? gradeLabel + " | " + branchNames[selectedBranch] : gradeLabel;
       bookGrid.innerHTML = "";
       books.forEach(function(title,index) {
-        const card = document.createElement("article");
+        const card = document.createElement("button");
+        card.type = "button";
         card.className = "book-card";
+        card.addEventListener("click", function() { openCourse(title); });
         const icon = document.createElement("span");
         icon.className = "book-icon";
         icon.setAttribute("aria-hidden","true");
@@ -315,7 +455,7 @@
         const strong = document.createElement("strong");
         strong.textContent = title;
         const small = document.createElement("small");
-        small.textContent = "عنوان نمونهٔ کتاب درسی";
+        small.textContent = "برای دیدن فصل‌ها انتخاب کن";
         info.appendChild(strong);
         info.appendChild(small);
         card.appendChild(icon);
@@ -323,7 +463,74 @@
         bookGrid.appendChild(card);
       });
       booksPanel.classList.remove("hidden");
+      chaptersPanel.classList.add("hidden");
       emptyPanel.classList.add("hidden");
+    }
+
+    function openCourse(title) {
+      const isMath = title.includes("ریاضی");
+      const isScience = title.includes("علوم");
+      const key = selectedGrade + (isMath ? "-math" : isScience ? "-science" : "-none");
+      const course = courseContent[key];
+      courseChip.textContent = "پایهٔ " + gradeNames[selectedGrade] + " | " + title;
+      chapterList.innerHTML = "";
+      chapterDetail.classList.add("hidden");
+      if (!course) {
+        const msg = document.createElement("div");
+        msg.className = "empty-state";
+        msg.textContent = "ساختار این بخش آماده است؛ فصل‌ها و توضیحات این کتاب پس از تطبیق با نسخهٔ رسمی همان سال تحصیلی به آن اضافه می‌شوند.";
+        chapterList.appendChild(msg);
+      } else {
+        course.chapters.forEach(function(chapter,index) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chapter-btn";
+          btn.innerHTML = "<span>فصل " + (index+1) + " · " + chapter.title + "</span><small>" + chapter.topics.length + " تیتر آموزشی · برای مشاهده انتخاب کن</small>";
+          btn.addEventListener("click", function() {
+            document.querySelectorAll(".chapter-btn").forEach(function(item) { item.classList.remove("active"); });
+            btn.classList.add("active");
+            renderChapterDetail(chapter,index,course.name);
+          });
+          chapterList.appendChild(btn);
+        });
+      }
+      booksPanel.classList.add("hidden");
+      chaptersPanel.classList.remove("hidden");
+      chaptersPanel.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+
+    function renderChapterDetail(chapter,index,courseName) {
+      chapterDetail.innerHTML = "";
+      const heading = document.createElement("h3");
+      heading.textContent = "فصل " + (index+1) + ": " + chapter.title;
+      const introTitle = document.createElement("h4");
+      introTitle.textContent = "توضیح مفهومی";
+      const intro = document.createElement("p");
+      intro.textContent = chapter.explanation;
+      const topicsTitle = document.createElement("h4");
+      topicsTitle.textContent = "تیترهای فصل";
+      const list = document.createElement("ul");
+      chapter.topics.forEach(function(topic) {
+        const li = document.createElement("li");
+        li.textContent = topic;
+        list.appendChild(li);
+      });
+      const tipBox = document.createElement("div");
+      tipBox.className = "advanced-note";
+      const tipTitle = document.createElement("strong");
+      tipTitle.textContent = selectedGrade >= 10 ? "نکتهٔ تکمیلی کنکوری" : "نکتهٔ تحلیلی و تیزهوشانی";
+      const tip = document.createElement("p");
+      tip.textContent = chapter.advanced;
+      tipBox.appendChild(tipTitle);
+      tipBox.appendChild(tip);
+      chapterDetail.appendChild(heading);
+      chapterDetail.appendChild(introTitle);
+      chapterDetail.appendChild(intro);
+      chapterDetail.appendChild(topicsTitle);
+      chapterDetail.appendChild(list);
+      chapterDetail.appendChild(tipBox);
+      chapterDetail.classList.remove("hidden");
+      chapterDetail.scrollIntoView({behavior:"smooth",block:"nearest"});
     }
 
     gradeButtons.forEach(function(button) {
