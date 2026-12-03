@@ -1976,8 +1976,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: الحروف العربية — حروف عربی"
+          "type": "alphabet",
+          "title": "نمای تصویری درس: الحروف العربية — حروف عربی"
         }
       },
       {
@@ -2024,8 +2024,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: في الصف — در کلاس"
+          "type": "classroom",
+          "title": "نمای تصویری درس: في الصف — در کلاس"
         }
       },
       {
@@ -2072,8 +2072,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: اللّغة الجميلة — زبان زیبا"
+          "type": "language",
+          "title": "نمای تصویری درس: اللّغة الجميلة — زبان زیبا"
         }
       },
       {
@@ -2120,8 +2120,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: قيمة العلم — ارزش دانش"
+          "type": "gender",
+          "title": "نمای تصویری درس: قيمة العلم — ارزش دانش"
         }
       },
       {
@@ -2168,8 +2168,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: نور الكلام — روشنایی سخن"
+          "type": "dual",
+          "title": "نمای تصویری درس: نور الكلام — روشنایی سخن"
         }
       },
       {
@@ -2216,8 +2216,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: التفكّر — اندیشه"
+          "type": "plural",
+          "title": "نمای تصویری درس: التفكّر — اندیشه"
         }
       },
       {
@@ -2264,8 +2264,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: خير الكلام — بهترین سخن"
+          "type": "yesno",
+          "title": "نمای تصویری درس: خير الكلام — بهترین سخن"
         }
       },
       {
@@ -2312,8 +2312,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: كنوز الحكم — گنجینه‌های حکمت"
+          "type": "person",
+          "title": "نمای تصویری درس: كنوز الحكم — گنجینه‌های حکمت"
         }
       },
       {
@@ -2360,8 +2360,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: كنز النصيحة — گنج نصیحت"
+          "type": "object",
+          "title": "نمای تصویری درس: كنز النصيحة — گنج نصیحت"
         }
       },
       {
@@ -2408,8 +2408,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: الحكم النافعة — پندهای سودمند"
+          "type": "place",
+          "title": "نمای تصویری درس: الحكم النافعة — پندهای سودمند"
         }
       },
       {
@@ -2456,8 +2456,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: حكمتان عدديتان — دو سخن حکمت‌آمیز عددی"
+          "type": "quantity",
+          "title": "نمای تصویری درس: حكمتان عدديتان — دو سخن حکمت‌آمیز عددی"
         }
       },
       {
@@ -2504,8 +2504,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: حوار بين ولدين — گفت‌وگوی دو پسر"
+          "type": "dialogue",
+          "title": "نمای تصویری درس: حوار بين ولدين — گفت‌وگوی دو پسر"
         }
       },
       {
@@ -2552,8 +2552,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: في السوق — در بازار"
+          "type": "past12",
+          "title": "نمای تصویری درس: في السوق — در بازار"
         }
       },
       {
@@ -2600,8 +2600,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: الجملة الذهبية — جملهٔ طلایی"
+          "type": "past3singular",
+          "title": "نمای تصویری درس: الجملة الذهبية — جملهٔ طلایی"
         }
       },
       {
@@ -2648,8 +2648,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: في الحدود — در مرزها"
+          "type": "past1plural",
+          "title": "نمای تصویری درس: في الحدود — در مرزها"
         }
       },
       {
@@ -2696,8 +2696,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: الأسرة الناجحة — خانوادهٔ موفق"
+          "type": "past2plural",
+          "title": "نمای تصویری درس: الأسرة الناجحة — خانوادهٔ موفق"
         }
       },
       {
@@ -2744,8 +2744,8 @@ window.RahDaneshCourseContent = {
           }
         ],
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: زينة الباطن — زیبایی درون"
+          "type": "past3plural",
+          "title": "نمای تصویری درس: زينة الباطن — زیبایی درون"
         }
       },
       {
@@ -2793,8 +2793,8 @@ window.RahDaneshCourseContent = {
         ],
         "isSupplementary": true,
         "diagram": {
-          "type": "arabic",
-          "title": "نقشهٔ فهم درس: نظرة إلى الفعل الماضي والضمائر — نگاهی به فعل ماضی و ضمیرها"
+          "type": "arabicreview",
+          "title": "نمای تصویری درس: نظرة إلى الفعل الماضي والضمائر — نگاهی به فعل ماضی و ضمیرها"
         }
       }
     ],
