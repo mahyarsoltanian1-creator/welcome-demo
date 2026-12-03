@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 620" role="img" aria-labelledby="t d">
+<title id="t">فازهای ماه</title><desc id="d">جایگاه ماه نسبت به زمین و خورشید و هشت فاز ماه</desc>
+<defs><style>text{font-family:Tahoma,Arial,sans-serif;fill:#24314a}.h{font-size:29px;font-weight:700}.l{font-size:19px}.s{font-size:16px}</style><clipPath id="m"><circle cx="0" cy="0" r="25"/></clipPath></defs>
+<rect width="920" height="620" rx="28" fill="#f7faff"/>
+<circle cx="460" cy="305" r="190" fill="none" stroke="#8ba8d5" stroke-width="3" stroke-dasharray="8 8"/>
+<circle cx="460" cy="305" r="62" fill="#7fa7d9" stroke="#4b72a9" stroke-width="4"/><text x="460" y="315" text-anchor="middle" class="h" fill="#fff">زمین</text>
+<circle cx="120" cy="305" r="68" fill="#ffd46a" stroke="#d9a83b" stroke-width="5"/><g stroke="#e1ae3b" stroke-width="5"><path d="M120 210 V185 M120 425 V400 M25 305 H0 M240 305 H215 M52 237 L34 219 M188 373 L206 391 M52 373 L34 391 M188 237 L206 219"/></g>
+<text x="120" y="410" text-anchor="middle" class="l">نور خورشید</text>
+<g fill="#e8e8ed" stroke="#8794a8" stroke-width="2">
+<circle cx="460" cy="115" r="25"/><circle cx="594" cy="171" r="25"/><circle cx="650" cy="305" r="25"/><circle cx="594" cy="439" r="25"/><circle cx="460" cy="495" r="25"/><circle cx="326" cy="439" r="25"/><circle cx="270" cy="305" r="25"/><circle cx="326" cy="171" r="25"/>
+</g>
+<g fill="#39445b">
+<path d="M460 90 A25 25 0 0 0 460 140 Z"/><path d="M594 146 A25 25 0 0 0 594 196 Z"/><path d="M650 280 A25 25 0 0 1 650 330 Z"/><path d="M594 414 A25 25 0 0 1 594 464 Z"/><path d="M460 470 A25 25 0 0 1 460 520 Z"/><path d="M326 414 A25 25 0 0 1 326 464 Z"/><path d="M270 280 A25 25 0 0 0 270 330 Z"/><path d="M326 146 A25 25 0 0 0 326 196 Z"/>
+</g>
+<g class="l" text-anchor="middle"><text x="460" y="72">ماه نو</text><text x="635" y="145">هلال افزاینده</text><text x="710" y="313">تربیع اول</text><text x="635" y="493">کوژ افزاینده</text><text x="460" y="555">ماه کامل</text><text x="285" y="493">کوژ کاهنده</text><text x="210" y="313">تربیع آخر</text><text x="285" y="145">هلال کاهنده</text></g>
+<text x="460" y="595" text-anchor="middle" class="s">فاز ماه به بخش روشنِ قابل مشاهده از زمین بستگی دارد.</text>
+</svg>
