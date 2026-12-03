@@ -73,11 +73,12 @@ $("gradeTitle").textContent="فضای آموزشی پایهٔ "+gradeNames[grade
 $("brandSub").textContent="میز کار پایهٔ "+gradeNames[grade];
 $("gradeIntro").textContent=grade>=10?"رشتهٔ تحصیلی‌ات را انتخاب کن تا کتاب‌های مربوط به آن را ببینی.":"یکی از کتاب‌های این پایه را انتخاب کن تا وارد محیط اختصاصی همان کتاب شوی.";
 }
-const readyCourses=new Set(["7-science","7-arabic","8-math","8-science","9-math","9-science","9-literature","9-arabic"]);
+const readyCourses=new Set(["7-science","7-arabic","7-math","7-social","7-literature","8-math","8-science","8-social","8-arabic","9-math","9-science","9-literature","9-arabic"]);
 function bookSlug(title,index){
 let slug="subject-"+index;
 if(title.includes("ریاضی")||title.includes("حسابان")||title.includes("هندسه")||title.includes("آمار"))slug="math";
 else if(title.includes("علوم تجربی"))slug="science";
+else if(title.includes("مطالعات اجتماعی"))slug="social";
 else if(title.includes("زیست‌شناسی"))slug="biology";
 else if(title.includes("شیمی"))slug="chemistry";
 else if(title.includes("فیزیک"))slug="physics";
