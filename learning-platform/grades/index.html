@@ -74,21 +74,20 @@ $("gradeTitle").textContent="فضای آموزشی پایهٔ "+gradeNames[grade
 $("brandSub").textContent="میز کار پایهٔ "+gradeNames[grade];
 $("gradeIntro").textContent=grade>=10?"رشتهٔ تحصیلی‌ات را انتخاب کن تا کتاب‌های مربوط به آن را ببینی.":"یکی از کتاب‌های این پایه را انتخاب کن تا وارد محیط اختصاصی همان کتاب شوی.";
 }
-const readyCourses=new Set(["7-science","7-arabic","7-math","7-social","7-literature","8-math","8-science","8-social","8-arabic","9-math","9-science","9-literature","9-arabic","7-gifted-math","7-gifted-science","7-gifted-literature","8-gifted-math","8-gifted-science","8-gifted-literature","9-gifted-math","9-gifted-science","9-gifted-literature"]);
+const readyCourses=new Set(["7-science","7-arabic","7-math","7-social","7-literature","7-writing","7-english","7-quran","7-religion","7-art","7-technology","8-math","8-science","8-social","8-arabic","8-literature","8-writing","8-english","8-quran","8-religion","8-art","8-technology","9-math","9-science","9-literature","9-arabic","9-writing","9-english","9-quran","9-religion","9-social","9-art","9-technology","7-gifted-math","7-gifted-science","7-gifted-literature","8-gifted-math","8-gifted-science","8-gifted-literature","9-gifted-math","9-gifted-science","9-gifted-literature"]);
 function bookSlug(title,index){
-let slug="subject-"+index;
-if(title.includes("ریاضی")||title.includes("حسابان")||title.includes("هندسه")||title.includes("آمار"))slug="math";
-else if(title.includes("علوم تجربی"))slug="science";
-else if(title.includes("مطالعات اجتماعی"))slug="social";
-else if(title.includes("زیست‌شناسی"))slug="biology";
-else if(title.includes("شیمی"))slug="chemistry";
-else if(title.includes("فیزیک"))slug="physics";
-else if(title.includes("فارسی"))slug="literature";
-else if(title.includes("نگارش"))slug="writing";
-else if(title.includes("علوم و فنون"))slug="rhetoric";
-else if(title.includes("عربی"))slug="arabic";
-else if(title.includes("انگلیسی"))slug="english";
-return slug;
+ if(title.includes("فارسی"))return "literature";
+ if(title.includes("نگارش"))return "writing";
+ if(title.includes("مطالعات"))return "social";
+ if(title.includes("عربی"))return "arabic";
+ if(title.includes("ریاضی"))return "math";
+ if(title.includes("علوم"))return "science";
+ if(title.includes("زبان"))return "english";
+ if(title.includes("قرآن"))return "quran";
+ if(title.includes("پیام"))return "religion";
+ if(title.includes("فرهنگ")||title.includes("هنر"))return "art";
+ if(title.includes("فناوری"))return "technology";
+ return "subject-"+index;
 }
 function openBook(title,index){
 const slug=bookSlug(title,index);
