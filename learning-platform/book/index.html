@@ -92,7 +92,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <div class="note" id="sourceNote">درس‌نامه‌ها بر اساس منابع آموزشی و PDF رسمی کتاب تکمیل می‌شوند. متن توضیحات با بیان آموزشی مستقل نوشته خواهد شد.</div>
 </section>
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
-<script src="../data/course-content.js?v=20261203-8"></script>
+<script src="../data/course-content.js?v=20261203-9"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -400,6 +400,7 @@ rect(520,85,100,75,purple,"كم","تعداد");
 rect(640,85,90,75,blue,"ماضی","گذشته");
 svgText(svg,380,36,"کلمهٔ پرسشی یا ساختار را در متن تشخیص بده");
 break;
+case "custom-flow":flow(diagram.steps||["موضوع","توضیح","مثال","خودآزمایی"]);break;
 default:flow(["موضوع","توضیح مفهومی","مثال","خودآزمایی"]);
 }
 fig.appendChild(svg);
