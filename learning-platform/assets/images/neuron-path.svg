@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" role="img" aria-labelledby="t d">
+<title id="t">ساختار سادهٔ نورون</title><desc id="d">دندریت، جسم سلولی، آکسون، غلاف میلین و پایانه‌های عصبی</desc>
+<defs><style>text{font-family:Tahoma,Arial,sans-serif;fill:#24334e}.h{font-size:27px;font-weight:700}.l{font-size:20px}.s{font-size:17px}.line{stroke:#526783;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+<rect width="1100" height="360" rx="26" fill="#f6f9ff"/>
+<g class="line"><path d="M225 172 L160 130 L120 92 M160 130 L95 138 M160 130 L128 190 M225 172 L175 225 L137 264 M225 172 L208 98 L195 64 M225 172 L236 240 L215 288"/>
+<path d="M272 172 C390 170 470 170 575 170 S760 170 875 170"/>
+<path d="M875 170 L930 128 L972 100 M875 170 L930 210 L982 248 M875 170 L936 174 L1022 170"/></g>
+<circle cx="260" cy="172" r="58" fill="#f3c6d6" stroke="#b65c87" stroke-width="5"/><circle cx="260" cy="172" r="22" fill="#9163b7"/>
+<g fill="#e7c8f3" stroke="#9668b7" stroke-width="4"><rect x="355" y="141" width="74" height="58" rx="28"/><rect x="475" y="141" width="74" height="58" rx="28"/><rect x="595" y="141" width="74" height="58" rx="28"/><rect x="715" y="141" width="74" height="58" rx="28"/></g>
+<g fill="#b65c87"><circle cx="972" cy="100" r="10"/><circle cx="982" cy="248" r="10"/><circle cx="1022" cy="170" r="10"/></g>
+<path d="M320 75 L320 110" stroke="#526783" stroke-width="2"/><text x="320" y="62" text-anchor="middle" class="l">جسم سلولی</text>
+<path d="M130 75 L145 115" stroke="#526783" stroke-width="2"/><text x="127" y="48" text-anchor="middle" class="l">دندریت‌ها</text>
+<path d="M560 245 L560 201" stroke="#526783" stroke-width="2"/><text x="560" y="274" text-anchor="middle" class="l">آکسون</text>
+<path d="M620 90 L630 140" stroke="#526783" stroke-width="2"/><text x="640" y="70" text-anchor="middle" class="l">غلاف میلین</text>
+<path d="M975 290 L975 258" stroke="#526783" stroke-width="2"/><text x="975" y="320" text-anchor="middle" class="l">پایانه‌های عصبی</text>
+<path d="M370 318 L825 318" stroke="#2c9c84" stroke-width="4" stroke-linecap="round"/><path d="M825 318 l-16 -10 v20 z" fill="#2c9c84"/><text x="595" y="347" text-anchor="middle" class="s">جهت کلی انتقال پیام در این نورون</text>
+</svg>
