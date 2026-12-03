@@ -92,7 +92,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <div class="note" id="sourceNote">درس‌نامه‌ها بر اساس منابع آموزشی و PDF رسمی کتاب تکمیل می‌شوند. متن توضیحات با بیان آموزشی مستقل نوشته خواهد شد.</div>
 </section>
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
-<script src="../data/course-content.js?v=20261203-4"></script>
+<script src="../data/course-content.js?v=20261203-5"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -263,7 +263,7 @@ break;}
 case "science":flow(["پرسش","پیش‌بینی","آزمایش","داده‌ها","نتیجه"]);break;
 case "measurement":{
 svgEl("line",{x1:100,y1:145,x2:660,y2:145,stroke:ink,"stroke-width":5},svg);
-for(let i=0;i<=10;i++){const x=100+i*56;svgEl("line",{x1:x,y1:130,x2:x,y2:i%2===0?105:118,stroke:blue,"stroke-width":2});if(i%2===0)svgText(svg,x,82,String(i));}
+for(let i=0;i<=10;i++){const x=100+i*56;svgEl("line",{x1:x,y1:130,x2:x,y2:i%2===0?105:118,stroke:blue,"stroke-width":2},svg);if(i%2===0)svgText(svg,x,82,String(i));}
 svgText(svg,380,190,"نمونهٔ مقیاس اندازه‌گیری");rect(505,202,130,30,green,"یکا: سانتی‌متر","");
 break;}
 case "particles":{
