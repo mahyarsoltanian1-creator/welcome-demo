@@ -23,23 +23,52 @@ h1{margin:16px 0 9px;font-size:clamp(29px,5vw,48px);line-height:1.55;letter-spac
 .grade-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.grade-btn,.book-card,.branch-btn{display:flex;align-items:center;gap:12px;text-align:right;padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);cursor:pointer;font:700 13px "Vazirmatn",Tahoma,sans-serif;transition:transform .18s,border-color .18s,box-shadow .18s}.grade-btn{display:block;min-height:74px;text-align:center}.grade-btn small,.book-card small,.branch-btn small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}.grade-btn:hover,.book-card:hover,.branch-btn:hover{transform:translateY(-3px);border-color:#a99de9;box-shadow:0 8px 20px rgba(91,79,167,.09)}
 .book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.book-card{min-height:76px;width:100%}.book-card strong{display:block;font-size:12px;font-weight:800}.book-icon,.branch-icon{display:grid;place-items:center;width:41px;height:41px;flex:0 0 41px;border-radius:13px;font-size:20px;background:#f2f0ff}
 .branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.branch-btn{min-height:82px}.theme-picker{margin:20px auto 0;max-width:760px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--paper);text-align:right}.theme-picker-title{font-size:12px;font-weight:800;margin-bottom:10px}.theme-options{display:flex;flex-wrap:wrap;gap:8px}.theme-option{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font:600 11px "Vazirmatn",Tahoma,sans-serif}.theme-option[aria-pressed="true"]{border:2px solid #7765df;padding:6px 9px}.theme-dot{width:15px;height:15px;display:inline-block;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
-.course-breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:11px;margin-bottom:15px}.course-breadcrumb a{color:#7468c8;font-weight:700}.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.chapter-btn{width:100%;text-align:right;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);cursor:pointer;font:700 12px "Vazirmatn",Tahoma,sans-serif}.chapter-btn:hover,.chapter-btn.active{border-color:#9588e7;background:var(--soft)}.chapter-btn small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}.chapter-detail{margin-top:16px;padding:19px;border-radius:18px;border:1px solid var(--line);background:var(--soft)}.chapter-detail h3{
-margin:0 0 18px;padding:13px 17px;font-family:"B Titr","Titr","Lalezar","Vazirmatn",sans-serif;
-font-size:clamp(23px,3vw,30px);font-weight:400;line-height:1.75;color:var(--purple);
-background:var(--card);border:1px solid var(--line);border-right:6px solid var(--purple);border-radius:15px;
+.course-breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:11px;margin-bottom:15px}.course-breadcrumb a{color:#7468c8;font-weight:700}.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.chapter-btn{width:100%;text-align:right;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);cursor:pointer;font:700 12px "Vazirmatn",Tahoma,sans-serif}.chapter-btn:hover,.chapter-btn.active{border-color:#9588e7;background:var(--soft)}.chapter-btn small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}.chapter-detail{margin-top:16px;padding:19px;border-radius:18px;border:1px solid var(--line);background:var(--soft)}.chapter-detail{margin-top:18px;padding:clamp(14px,3vw,24px)}
+.chapter-detail h3{
+margin:0 0 16px;padding:16px 19px;font-family:"B Titr","Titr","Lalezar","Vazirmatn",sans-serif;
+font-size:clamp(25px,3.8vw,34px);font-weight:400;line-height:1.65;color:var(--purple);
+background:var(--card);border:1px solid var(--line);border-right:7px solid var(--purple);border-radius:17px;
 box-shadow:0 7px 20px rgba(90,80,150,.06)
 }
 .chapter-detail h4{
-font-family:"B Titr","Titr","Lalezar","Vazirmatn",sans-serif;font-size:18px;font-weight:400;
-line-height:1.8;margin:21px 0 9px;color:var(--ink)
+font-family:"B Titr","Titr","Lalezar","Vazirmatn",sans-serif;font-size:clamp(18px,2.4vw,22px);font-weight:400;
+line-height:1.8;margin:0 0 10px;color:var(--ink)
 }
-.chapter-detail p{font-size:13px;color:var(--ink);line-height:2.35;margin:0;white-space:pre-line}
-.chapter-detail .lesson-section{padding:0 15px 14px;margin:13px 0;border-right:3px solid var(--line)}
-.chapter-detail .lesson-section h4{margin-top:8px;color:var(--purple)}
-.chapter-detail .lesson-explanation{font-size:14px;line-height:2.45}
-.chapter-detail .lesson-section p{font-size:13px;line-height:2.35}
-.chapter-detail .advanced-note p{font-size:12px;line-height:2.2}
-.chapter-detail .unit-kind{display:inline-block;margin-bottom:8px;padding:5px 10px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:10px;font-weight:700}.chapter-detail ul{margin:0;padding-right:20px;color:var(--ink);font-size:12px;line-height:2.2}.advanced-note{margin-top:15px;padding:13px 14px;border-right:4px solid #7765df;border-radius:12px;background:var(--card)}.advanced-note strong{display:block;color:#7765df;font-size:12px;margin-bottom:5px}.note{margin-top:17px;padding:13px 15px;border-radius:15px;color:var(--muted);background:var(--soft);font-size:11px;line-height:2}.empty-state{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px;line-height:2}.hidden{display:none!important}footer{padding:0 0 28px;text-align:center;color:var(--muted);font-size:11px}
+.chapter-detail p{font-size:14px;color:var(--ink);line-height:2.5;margin:0;white-space:pre-line}
+.chapter-detail .unit-kind{display:inline-block;margin:0 0 9px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--muted);font-size:11px;font-weight:800}
+.chapter-detail .chapter-intro{padding:15px 17px;margin:0 0 18px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.chapter-detail .chapter-intro p{font-size:14px;line-height:2.45}
+.lesson-toc{display:flex;flex-wrap:wrap;gap:8px;padding:12px;margin:14px 0 20px;background:var(--soft);border:1px solid var(--line);border-radius:15px}
+.lesson-toc button{border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);padding:8px 12px;font:600 11px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.lesson-toc button:hover{border-color:var(--purple);color:var(--purple)}
+.lesson-section{padding:18px 18px 20px;margin:18px 0;border:1px solid var(--line);border-right:5px solid #8b7de2;border-radius:18px;background:var(--card);box-shadow:0 7px 22px rgba(72,65,123,.045)}
+.lesson-section-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+.lesson-section-no{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border-radius:11px;background:var(--soft);color:var(--purple);font-size:12px;font-weight:900}
+.lesson-section h4{margin:0;color:var(--purple)}
+.lesson-section .section-body{font-size:14px;line-height:2.5}
+.lesson-example{margin-top:14px;padding:13px 15px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.lesson-example strong,.lesson-check strong{display:block;color:var(--purple);font-size:12px;margin-bottom:7px}
+.lesson-example p,.lesson-check p{font-size:13px;line-height:2.35}
+.lesson-check{margin-top:13px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.lesson-check summary{list-style:none;padding:12px 15px;cursor:pointer;color:var(--ink);font-weight:800;font-size:12px}
+.lesson-check summary::-webkit-details-marker{display:none}
+.lesson-check summary:before{content:"＋";display:inline-block;margin-left:8px;color:var(--purple);font-weight:900}
+.lesson-check[open] summary:before{content:"−"}
+.lesson-check .answer{padding:0 15px 14px;border-top:1px solid var(--line)}
+.lesson-check .answer strong{margin-top:12px}
+.lesson-visual{margin:16px 0 21px;padding:13px;border-radius:18px;background:var(--soft);border:1px solid var(--line)}
+.lesson-visual figcaption{font-size:12px;font-weight:800;color:var(--ink);margin:0 0 10px}
+.lesson-visual svg{display:block;width:100%;height:auto;max-height:290px}
+.lesson-visual text{font-family:"Vazirmatn",Tahoma,sans-serif;font-size:16px;fill:var(--ink)}
+.lesson-visual .small-label{font-size:13px;fill:var(--muted)}
+.lesson-summary{padding:16px 18px;margin:18px 0;border-radius:16px;border:1px solid var(--line);background:var(--soft)}
+.lesson-summary strong{display:block;color:var(--purple);margin-bottom:7px}
+.lesson-navigation{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.lesson-navigation button{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);color:var(--ink);font:700 11px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.lesson-navigation button:disabled{opacity:.35;cursor:not-allowed}
+.chapter-detail .advanced-note p{font-size:13px;line-height:2.35}
+.chapter-detail .advanced-note{padding:14px 16px;border-radius:14px}
+@media(max-width:560px){.lesson-section{padding:15px 13px}.lesson-visual{padding:8px}.lesson-navigation button{padding:9px 10px}}.chapter-detail ul{margin:0;padding-right:20px;color:var(--ink);font-size:12px;line-height:2.2}.advanced-note{margin-top:15px;padding:13px 14px;border-right:4px solid #7765df;border-radius:12px;background:var(--card)}.advanced-note strong{display:block;color:#7765df;font-size:12px;margin-bottom:5px}.note{margin-top:17px;padding:13px 15px;border-radius:15px;color:var(--muted);background:var(--soft);font-size:11px;line-height:2}.empty-state{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px;line-height:2}.hidden{display:none!important}footer{padding:0 0 28px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:760px){.grade-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.wrap{width:calc(100% - 22px)}.topbar{padding-top:11px}.nav{border-radius:17px;padding:10px 12px}.nav-tag{font-size:10px}.grade-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grade-btn{min-height:65px;font-size:12px}.book-grid,.branch-grid,.chapter-list{grid-template-columns:1fr}.panel{border-radius:21px;padding:18px 14px}main{padding-top:26px}}
 </style>
@@ -63,7 +92,7 @@ line-height:1.8;margin:21px 0 9px;color:var(--ink)
 <div class="note" id="sourceNote">درس‌نامه‌ها بر اساس منابع آموزشی و PDF رسمی کتاب تکمیل می‌شوند. متن توضیحات با بیان آموزشی مستقل نوشته خواهد شد.</div>
 </section>
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
-<script src="../data/course-content.js?v=20261203-2"></script>
+<script src="../data/course-content.js?v=20261203-3"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -78,42 +107,263 @@ const key=grade+"-"+slug;
 const course=(window.RahDaneshCourseContent || {})[key];
 const chapterList=document.getElementById("chapterList");
 const detail=document.getElementById("chapterDetail");
+function svgEl(tag,attrs,parent){
+const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+Object.keys(attrs||{}).forEach(k=>node.setAttribute(k,attrs[k]));
+if(parent)parent.appendChild(node);
+return node;
+}
+function svgText(svg,x,y,label,cls){
+const node=svgEl("text",{x:x,y:y,"text-anchor":"middle","dominant-baseline":"middle"},svg);
+if(cls)node.setAttribute("class",cls);
+node.textContent=label;
+return node;
+}
+function makeDiagram(diagram){
+if(!diagram)return null;
+const fig=document.createElement("figure");fig.className="lesson-visual";
+const cap=document.createElement("figcaption");cap.textContent=diagram.title||"شکل آموزشی فصل";fig.appendChild(cap);
+const svg=svgEl("svg",{viewBox:"0 0 760 250",role:"img","aria-label":diagram.title||"نمودار آموزشی"},null);
+const bg=svgEl("rect",{x:5,y:5,width:750,height:240,rx:22,fill:"rgba(126,110,220,.07)",stroke:"rgba(126,110,220,.15)"},svg);
+const purple="#7765df",blue="#5b9fd2",pink="#d77eaa",green="#5aab8a",ink="#3e3a61";
+function rect(x,y,w,h,fill,label,sub){
+svgEl("rect",{x,y,width:w,height:h,rx:14,fill,opacity:.18,stroke:fill,"stroke-width":2},svg);
+svgText(svg,x+w/2,y+h/2-5,label);
+if(sub)svgText(svg,x+w/2,y+h/2+19,sub,"small-label");
+}
+function arrow(x1,y1,x2,y2,color=purple){
+svgEl("line",{x1,y1,x2,y2,stroke:color,"stroke-width":4,"stroke-linecap":"round"},svg);
+const a=Math.atan2(y2-y1,x2-x1),len=11;
+const p1=[x2-len*Math.cos(a-Math.PI/6),y2-len*Math.sin(a-Math.PI/6)];
+const p2=[x2-len*Math.cos(a+Math.PI/6),y2-len*Math.sin(a+Math.PI/6)];
+svgEl("polygon",{points:x2+","+y2+" "+p1.join(",")+" "+p2.join(","),fill:color},svg);
+}
+function nodeCircle(cx,cy,r,fill,label,sub){
+svgEl("circle",{cx,cy,r,fill,opacity:.2,stroke:fill,"stroke-width":3},svg);
+svgText(svg,cx,cy-5,label);
+if(sub)svgText(svg,cx,cy+18,sub,"small-label");
+}
+function flow(labels){
+const n=labels.length, gap=18, width=Math.min(170,(690-gap*(n-1))/n), total=n*width+(n-1)*gap, start=(760-total)/2;
+labels.forEach((v,i)=>{const x=start+i*(width+gap);rect(x,82,width,86,[purple,blue,green,pink][i%4],v);if(i<n-1)arrow(x+width+2,125,x+width+gap-3,125);});
+}
+switch(diagram.type){
+case "numberline":{
+svgEl("line",{x1:80,y1:135,x2:680,y2:135,stroke:ink,"stroke-width":3},svg);
+for(let i=-4;i<=4;i++){const x=380+i*67;svgEl("line",{x1:x,y1:124,x2:x,y2:146,stroke:ink,"stroke-width":2},svg);svgText(svg,x,169,String(i));}
+nodeCircle(246,135,10,pink,"−۲","نمونه");
+svgText(svg,380,58,"محور اعداد");
+break;}
+case "prime":{
+rect(290,20,180,52,purple,"۸۴","عدد مرکب");
+arrow(340,73,230,115);arrow(420,73,530,115);
+rect(135,118,180,52,blue,"۲","عامل اول");rect(445,118,180,52,green,"۴۲","ادامهٔ تجزیه");
+arrow(535,171,465,202);arrow(555,171,650,202);
+svgText(svg,465,220,"۲×۳×۷");svgText(svg,650,220,"باقی عامل‌ها");
+break;}
+case "polygon":{
+svgEl("polygon",{points:"380,38 510,95 480,196 280,196 250,95",fill:"rgba(119,101,223,.12)",stroke:purple,"stroke-width":4},svg);
+svgEl("line",{x1:380,y1:38,x2:380,y2:196,stroke:pink,"stroke-width":3,"stroke-dasharray":"7 6"},svg);
+svgText(svg,380,220,"نمونهٔ چندضلعی و محور تقارن");
+break;}
+case "algebra":{
+svgEl("line",{x1:380,y1:45,x2:380,y2:165,stroke:ink,"stroke-width":4},svg);
+svgEl("line",{x1:220,y1:88,x2:540,y2:88,stroke:ink,"stroke-width":5},svg);
+svgEl("line",{x1:220,y1:88,x2:185,y2:165,stroke:ink,"stroke-width":3},svg);
+svgEl("line",{x1:540,y1:88,x2:575,y2:165,stroke:ink,"stroke-width":3},svg);
+rect(135,164,120,42,blue,"۲x","");rect(270,164,90,42,pink,"۳","");
+rect(500,164,120,42,green,"۱۱","");
+svgText(svg,380,220,"دو طرف تساوی باید برابر بمانند");
+break;}
+case "vector":{
+svgEl("line",{x1:115,y1:190,x2:660,y2:190,stroke:ink,"stroke-width":2},svg);
+svgEl("line",{x1:160,y1:215,x2:160,y2:34,stroke:ink,"stroke-width":2},svg);
+for(let x=215;x<660;x+=65)svgEl("line",{x1:x,y1:186,x2:x,y2:194,stroke:ink,"stroke-width":1},svg);
+for(let y=150;y>30;y-=35)svgEl("line",{x1:156,y1:y,x2:164,y2:y,stroke:ink,"stroke-width":1},svg);
+arrow(160,190,420,75,purple);svgText(svg,295,110,"بردار");svgText(svg,675,195,"x");svgText(svg,155,25,"y");
+break;}
+case "triangle":{
+svgEl("polygon",{points:"200,200 200,60 550,200",fill:"rgba(91,159,210,.13)",stroke:blue,"stroke-width":4},svg);
+svgEl("rect",{x:200,y:180,width:20,height:20,fill:"none",stroke:ink,"stroke-width":2},svg);
+svgText(svg,185,130,"۳");svgText(svg,375,218,"۴");svgText(svg,400,100,"۵");
+svgText(svg,380,35,"a² = b² + c²");
+break;}
+case "powers":{
+rect(75,90,155,85,purple,"۲ × ۲ × ۲","ضرب تکراری");
+arrow(240,130,320,130);
+rect(325,90,140,85,blue,"۲³","توان");
+arrow(475,130,550,130);
+rect(555,90,130,85,green,"۸","حاصل");
+break;}
+case "statistics":{
+svgEl("line",{x1:110,y1:205,x2:670,y2:205,stroke:ink,"stroke-width":3},svg);
+[60,115,80,155,100].forEach((v,i)=>{const x=150+i*95;svgEl("rect",{x,y:205-v,width:48,height:v,rx:8,fill:[purple,blue,green,pink,purple][i]},svg);svgText(svg,x+24,222,["۱","۲","۳","۴","۵"][i],"small-label");});
+svgText(svg,380,34,"نمای سادهٔ فراوانی داده‌ها");
+break;}
+case "circle":{
+svgEl("circle",{cx:380,cy:125,r:82,fill:"none",stroke:purple,"stroke-width":4},svg);
+svgEl("line",{x1:380,y1:125,x2:462,y2:125,stroke:blue,"stroke-width":4},svg);
+svgEl("line",{x1:380,y1:125,x2:420,y2:54,stroke:pink,"stroke-width":4},svg);
+svgEl("path",{d:"M462 125 A82 82 0 0 0 420 54",fill:"none",stroke:green,"stroke-width":5},svg);
+nodeCircle(380,125,5,ink,"O","");
+svgText(svg,420,145,"شعاع");svgText(svg,440,40,"کمان");
+break;}
+case "mixture":flow(["مخلوط","تشخیص ویژگی‌ها","انتخاب روش","اجزای جداشده"]);break;
+case "reaction":flow(["واکنش‌دهنده‌ها","تغییر آرایش اتم‌ها","فرآورده‌ها"]);break;
+case "atom":{
+nodeCircle(380,125,38,pink,"هسته","پروتون و نوترون");
+[0,60,120,180,240,300].forEach(a=>{const r=95,rad=a*Math.PI/180,x=380+r*Math.cos(rad),y=125+r*.72*Math.sin(rad);svgEl("ellipse",{cx:380,cy:125,rx:95,ry:68,fill:"none",stroke:blue,"stroke-width":2,"stroke-dasharray":"5 5",transform:"rotate("+a+" 380 125)"},svg);nodeCircle(x,y,7,green,"e⁻","");});
+break;}
+case "neuron":{
+svgEl("circle",{cx:155,cy:125,r:38,fill:"rgba(215,126,170,.2)",stroke:pink,"stroke-width":4},svg);
+for(let i=0;i<5;i++)arrow(120,100+i*11,65,62+i*29,pink);
+arrow(195,125,635,125,blue);
+for(let i=0;i<3;i++)arrow(635,125,690,82+i*42,green);
+svgText(svg,155,185,"جسم یاخته");svgText(svg,415,97,"آکسون");svgText(svg,675,55,"پایانه‌ها");
+break;}
+case "senses":flow(["محرک","گیرندهٔ حسی","پیام عصبی","مغز","پاسخ"]);break;
+case "hormone":flow(["غدهٔ درون‌ریز","هورمون در خون","سلول هدف"]);break;
+case "biotech":flow(["جاندار یا سلول","فرایند زیستی","محصول یا خدمت"]);break;
+case "reproduction":rect(290,18,180,48,purple,"تولیدمثل","");arrow(360,70,230,118);arrow(400,70,530,118);rect(95,124,260,65,blue,"غیرجنسی","یک والد، شباهت بیشتر");rect(405,124,260,65,pink,"جنسی","ترکیب مادهٔ وراثتی");break;
+case "circuit":{
+svgEl("path",{d:"M180 65 H580 V190 H180 Z",fill:"none",stroke:blue,"stroke-width":5},svg);
+svgEl("line",{x1:180,y1:110,x2:180,y2:150,stroke:pink,"stroke-width":8},svg);
+svgEl("line",{x1:155,y1:120,x2:155,y2:140,stroke:pink,"stroke-width":3},svg);
+nodeCircle(580,128,30,green,"لامپ","");
+svgText(svg,180,37,"منبع انرژی");svgText(svg,360,218,"مدار بسته");
+break;}
+case "magnet":{
+svgEl("rect",{x:245,y:95,width:135,height:58,rx:8,fill:"#d9789c"},svg);
+svgEl("rect",{x:380,y:95,width:135,height:58,rx:8,fill:"#659fd4"},svg);
+svgText(svg,312,124,"N");svgText(svg,447,124,"S");
+[0,1,2].forEach(i=>svgEl("path",{d:"M245 "+(100+i*8)+" C80 "+(10+i*20)+", 80 "+(225-i*20)+", 245 "+(150-i*8),fill:"none",stroke:green,"stroke-width":2},svg));
+[0,1,2].forEach(i=>svgEl("path",{d:"M515 "+(100+i*8)+" C680 "+(10+i*20)+", 680 "+(225-i*20)+", 515 "+(150-i*8),fill:"none",stroke:green,"stroke-width":2},svg));
+svgText(svg,380,45,"خطوط میدان مغناطیسی");
+break;}
+case "mineral":flow(["نمونهٔ کانی","سختی و رنگ خاکه","جلا و رخ","شناسایی"]);break;
+case "rockcycle":{
+const pts=[[380,45],[595,165],[165,165]];
+pts.forEach((p,i)=>nodeCircle(p[0],p[1],50,[pink,blue,green][i],["آذرین","رسوبی","دگرگونی"][i],"سنگ"));
+arrow(425,65,545,135);arrow(535,182,225,182);arrow(210,130,335,65);
+break;}
+case "weathering":flow(["سنگ سالم","هوازدگی","ذرات","حمل و رسوب"]);break;
+case "reflection":{
+svgEl("line",{x1:380,y1:35,x2:380,y2:213,stroke:ink,"stroke-width":5},svg);
+svgEl("line",{x1:115,y1:190,x2:380,y2:125,stroke:blue,"stroke-width":4},svg);
+svgEl("line",{x1:380,y1:125,x2:645,y2:190,stroke:pink,"stroke-width":4},svg);
+svgEl("line",{x1:380,y1:40,x2:380,y2:215,stroke:green,"stroke-width":2,"stroke-dasharray":"6 6"},svg);
+svgText(svg,225,175,"تابش");svgText(svg,545,175,"بازتاب");svgText(svg,380,25,"سطح بازتابنده");
+break;}
+case "refraction":{
+svgEl("line",{x1:65,y1:125,x2:695,y2:125,stroke:ink,"stroke-width":3},svg);
+svgEl("line",{x1:380,y1:25,x2:380,y2:225,stroke:green,"stroke-width":2,"stroke-dasharray":"6 6"},svg);
+arrow(180,35,380,125,blue);arrow(380,125,510,210,pink);
+svgText(svg,170,22,"محیط اول");svgText(svg,585,225,"محیط دوم");svgText(svg,395,28,"خط عمود");
+break;}
+case "arabic":
+rect(40,85,100,75,purple,"هل","بله/خیر");
+rect(160,85,100,75,blue,"مَن","شخص");
+rect(280,85,100,75,green,"ما","چیز");
+rect(400,85,100,75,pink,"أين","مکان");
+rect(520,85,100,75,purple,"كم","تعداد");
+rect(640,85,90,75,blue,"ماضی","گذشته");
+svgText(svg,380,36,"کلمهٔ پرسشی یا ساختار را در متن تشخیص بده");
+break;
+default:flow(["موضوع","توضیح مفهومی","مثال","خودآزمایی"]);
+}
+fig.appendChild(svg);
+return fig;
+}
+function selectChapter(index,shouldScroll=true){
+if(!course || index<0 || index>=course.chapters.length)return;
+document.querySelectorAll(".chapter-btn").forEach((b,i)=>b.classList.toggle("active",i===index));
+renderDetail(course.chapters[index],index);
+if(shouldScroll)detail.scrollIntoView({behavior:"smooth",block:"start"});
+}
 function renderDetail(chapter,index){
 detail.innerHTML="";
 const kind=document.createElement("div");kind.className="unit-kind";
-kind.textContent=chapter.isSupplementary?"بخش مطالعهٔ تکمیلی":(course.unitLabel==="درس"?"درس "+(index+1):"فصل "+(index+1));
+kind.textContent=chapter.isSupplementary?"بخش مطالعه و مرور":(course.unitLabel==="درس"?"درس "+(index+1):"فصل "+(index+1));
 const h=document.createElement("h3");h.textContent=chapter.title;
-const explHead=document.createElement("h4");explHead.textContent=course.unitLabel==="درس"?"توضیحات کامل درس":"توضیحات کامل فصل";
-const expl=document.createElement("p");expl.className="lesson-explanation";expl.textContent=chapter.explanation;
-detail.append(kind,h,explHead,expl);
-if(Array.isArray(chapter.sections)){
-chapter.sections.forEach(section=>{
-const box=document.createElement("section");box.className="lesson-section";
-const sh=document.createElement("h4");sh.textContent=section.title;
-const sp=document.createElement("p");sp.textContent=section.body;
-box.append(sh,sp);detail.appendChild(box);
+detail.append(kind,h);
+const intro=document.createElement("section");intro.className="chapter-intro";
+const introHead=document.createElement("h4");introHead.textContent="نگاه کلی به "+(course.unitLabel==="درس"?"درس":"فصل");
+const expl=document.createElement("p");expl.textContent=chapter.explanation||"در این بخش، مفاهیم اصلی را گام‌به‌گام بررسی می‌کنیم.";
+intro.append(introHead,expl);detail.append(intro);
+if(chapter.diagram){const visual=makeDiagram(chapter.diagram);if(visual)detail.append(visual);}
+if(Array.isArray(chapter.sections)&&chapter.sections.length){
+const toc=document.createElement("nav");toc.className="lesson-toc";toc.setAttribute("aria-label","فهرست زیرعنوان‌های درس");
+chapter.sections.forEach((s,i)=>{
+const b=document.createElement("button");b.type="button";b.textContent=(i+1)+" ـ "+s.title;
+b.addEventListener("click",()=>{const target=document.getElementById("lesson-section-"+i);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});});
+toc.appendChild(b);
 });
+detail.append(toc);
+chapter.sections.forEach((section,i)=>{
+const box=document.createElement("section");box.className="lesson-section";box.id="lesson-section-"+i;
+const head=document.createElement("div");head.className="lesson-section-head";
+const no=document.createElement("span");no.className="lesson-section-no";no.textContent=String(i+1);
+const sh=document.createElement("h4");sh.textContent=section.title;
+head.append(no,sh);
+const body=document.createElement("p");body.className="section-body";body.textContent=section.body;
+box.append(head,body);
+if(section.example){
+const ex=document.createElement("div");ex.className="lesson-example";
+const exHead=document.createElement("strong");exHead.textContent="مثال آموزشی";
+const exText=document.createElement("p");exText.textContent=section.example;
+ex.append(exHead,exText);box.appendChild(ex);
 }
-const topicsHead=document.createElement("h4");topicsHead.textContent=course.unitLabel==="درس"?"ساختارها و نکته‌های این درس":"تیترهای اصلی فصل";
-const ul=document.createElement("ul");chapter.topics.forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.appendChild(li)});
-detail.append(topicsHead,ul);
-if(chapter.example){const exBox=document.createElement("section");exBox.className="lesson-section";const exHead=document.createElement("h4");exHead.textContent="مثال کاربردی";const ex=document.createElement("p");ex.textContent=chapter.example;exBox.append(exHead,ex);detail.append(exBox);}
+if(section.question){
+const check=document.createElement("details");check.className="lesson-check";
+const summary=document.createElement("summary");summary.textContent="خودت را بسنج: "+section.question;
+const ans=document.createElement("div");ans.className="answer";
+const ansHead=document.createElement("strong");ansHead.textContent="پاسخ و دلیل";
+const ansText=document.createElement("p");ansText.textContent=section.answer||"پاسخ را با توجه به توضیح همین بخش بررسی کن.";
+ans.append(ansHead,ansText);check.append(summary,ans);box.appendChild(check);
+}
+detail.appendChild(box);
+});
+}else{
+const noContent=document.createElement("div");noContent.className="empty-state";noContent.textContent="برای این فصل هنوز زیرعنوان‌های تفصیلی ثبت نشده‌اند.";detail.appendChild(noContent);
+}
+if(chapter.review){
+const summary=document.createElement("section");summary.className="lesson-summary";
+const label=document.createElement("strong");label.textContent="جمع‌بندی و مرور";
+const p=document.createElement("p");p.textContent=chapter.review;summary.append(label,p);detail.append(summary);
+}
+if(chapter.advanced){
 const tipbox=document.createElement("div");tipbox.className="advanced-note";
-const tiphead=document.createElement("strong");tiphead.textContent=course.examLabel || (grade>=10?"نکتهٔ تکمیلی کنکوری":"نکتهٔ تحلیلی و تیزهوشانی");
-const tip=document.createElement("p");tip.textContent=chapter.advanced || "برای پاسخ به سؤال، مفهوم را در متن و مثال به کار ببر و دلیل انتخابت را توضیح بده.";tipbox.append(tiphead,tip);detail.append(tipbox);
-if(chapter.pitfall){const pbox=document.createElement("div");pbox.className="advanced-note";const ph=document.createElement("strong");ph.textContent="دام رایج";const pt=document.createElement("p");pt.textContent=chapter.pitfall;pbox.append(ph,pt);detail.append(pbox);}
-if(chapter.sourcePages){const source=document.createElement("p");source.style.cssText="margin-top:13px;font-size:10px;color:var(--muted)";source.textContent="صفحات کتاب درسی: "+chapter.sourcePages;detail.append(source);}
-detail.classList.remove("hidden");detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+const tiphead=document.createElement("strong");tiphead.textContent=course.examLabel||"نکتهٔ تحلیلی";
+const tip=document.createElement("p");tip.textContent=chapter.advanced;tipbox.append(tiphead,tip);detail.append(tipbox);
 }
+if(chapter.pitfall){
+const pbox=document.createElement("div");pbox.className="advanced-note";
+const ph=document.createElement("strong");ph.textContent="دام رایج";
+const pt=document.createElement("p");pt.textContent=chapter.pitfall;pbox.append(ph,pt);detail.append(pbox);
+}
+if(chapter.sourcePages){
+const source=document.createElement("p");source.style.cssText="margin-top:13px;font-size:10px;color:var(--muted)";
+source.textContent="صفحات کتاب درسی: "+chapter.sourcePages;detail.append(source);
+}
+const nav=document.createElement("div");nav.className="lesson-navigation";
+const prev=document.createElement("button");prev.type="button";prev.textContent="← بخش قبلی";
+prev.disabled=index===0;prev.addEventListener("click",()=>selectChapter(index-1));
+const next=document.createElement("button");next.type="button";next.textContent="بخش بعدی →";
+next.disabled=index===course.chapters.length-1;next.addEventListener("click",()=>selectChapter(index+1));
+nav.append(prev,next);detail.append(nav);
+detail.classList.remove("hidden");
+}
+
 if(course){
 document.getElementById("bookIntro").textContent=(course.unitLabel==="درس"?"درس‌نامهٔ درس‌به‌درس، تیترهای مستقل و توضیحات کامل ":"درس‌نامهٔ فصل‌به‌فصل، تیترهای مستقل و توضیحات کامل ")+course.name;
-if(course.edition){const meta=document.createElement("div");meta.className="note";meta.textContent=course.edition+" · "+course.sourcePageNote;document.querySelector(".course-breadcrumb").after(meta);}
+if(course.edition){const meta=document.createElement("div");meta.className="note";meta.textContent=course.edition+" · "+course.sourcePageNote+(course.sourcePages?" · "+course.sourcePages:"");document.querySelector(".course-breadcrumb").after(meta);}
 course.chapters.forEach((chapter,index)=>{
 const button=document.createElement("button");button.type="button";button.className="chapter-btn";
-button.innerHTML="<span>"+(chapter.isSupplementary?"مطالعهٔ تکمیلی":(course.unitLabel || "فصل")+" "+(index+1))+" · "+chapter.title+"</span><small>"+chapter.topics.length+" تیتر آموزشی · مشاهدهٔ درس‌نامهٔ کامل</small>";
-button.addEventListener("click",()=>{document.querySelectorAll(".chapter-btn").forEach(b=>b.classList.remove("active"));button.classList.add("active");renderDetail(chapter,index)});
+button.innerHTML="<span>"+(chapter.isSupplementary?"مطالعه و مرور":(course.unitLabel || "فصل")+" "+(index+1))+" · "+chapter.title+"</span><small>"+(chapter.sections?chapter.sections.length:0)+" زیرعنوان توضیح‌دار · مثال و خودآزمایی</small>";
+button.addEventListener("click",()=>selectChapter(index));
 chapterList.appendChild(button);
 });
+if(course.chapters.length)selectChapter(0,false);
 }else{
 document.getElementById("bookIntro").textContent="این صفحه، محیط اختصاصی "+title+" است.";
 const msg=document.createElement("div");msg.className="empty-state";
