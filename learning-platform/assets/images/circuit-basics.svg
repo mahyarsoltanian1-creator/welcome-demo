@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="t d">
+<title id="t">مدار الکتریکی ساده</title><desc id="d">مدار بسته با منبع، کلید و لامپ</desc>
+<defs><style>text{font-family:Tahoma,Arial,sans-serif;fill:#23324a}.h{font-size:27px;font-weight:700}.l{font-size:20px}.wire{stroke:#47769a;stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}</style></defs>
+<rect width="900" height="440" rx="28" fill="#f7fbff"/>
+<path d="M170 125 H355 M455 125 H700 V320 H170 V125" class="wire"/>
+<path d="M355 125 L387 125 M430 125 L455 125" class="wire"/>
+<circle cx="387" cy="125" r="8" fill="#e0a13c"/><circle cx="430" cy="125" r="8" fill="#e0a13c"/>
+<path d="M387 125 L421 96" stroke="#d18d2e" stroke-width="8" stroke-linecap="round"/>
+<circle cx="700" cy="225" r="45" fill="#fff1b7" stroke="#d5a03f" stroke-width="6"/>
+<path d="M674 199 L726 251 M726 199 L674 251" stroke="#bf8b2f" stroke-width="7" stroke-linecap="round"/>
+<path d="M150 196 V260 M174 180 V276" stroke="#3c5a7c" stroke-width="9" stroke-linecap="round"/>
+<text x="164" y="164" text-anchor="middle" class="l">منبع</text>
+<text x="404" y="62" text-anchor="middle" class="l">کلید بسته</text>
+<text x="700" y="165" text-anchor="middle" class="l">لامپ</text>
+<text x="450" y="385" text-anchor="middle" class="h">مدار بسته: مسیر پیوسته برای عبور جریان</text>
+<text x="450" y="414" text-anchor="middle" class="l">این شکل فقط مدل مفهومی است؛ آزمایش با برق شهری انجام نمی‌شود.</text>
+</svg>
