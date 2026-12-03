@@ -92,7 +92,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <div class="note" id="sourceNote">درس‌نامه‌ها بر اساس منابع آموزشی و PDF رسمی کتاب تکمیل می‌شوند. متن توضیحات با بیان آموزشی مستقل نوشته خواهد شد.</div>
 </section>
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
-<script src="../data/course-content.js?v=20261203-6"></script>
+<script src="../data/course-content.js?v=20261203-7"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -329,6 +329,68 @@ arrow(435,122,505,122);
 rect(510,85,190,75,green,"تبادل گازها","اکسیژن ↔ خون");
 svgText(svg,380,220,"ورود اکسیژن و خروج کربن‌دی‌اکسید");
 break;}
+case "alphabet":{
+["ب","ت","ث","ج","ح","خ"].forEach((letter,i)=>{const x=65+i*108;rect(x,72,88,92,[purple,blue,green,pink][i%4],letter,"حرف عربی");});
+svgText(svg,380,35,"شکل حرف و جای نقطه‌ها را تشخیص بده");
+break;}
+case "classroom":{
+rect(65,62,235,120,blue,"المُعَلِّم","معلم");rect(460,62,235,120,pink,"الطّالِب","دانش‌آموز");
+arrow(305,122,450,122,green);svgText(svg,380,45,"گفت‌وگو در کلاس");svgText(svg,380,215,"سلام و خوشامدگویی");
+break;}
+case "language":{
+rect(65,78,180,90,purple,"اللُّغَة","زبان");arrow(250,123,340,123);rect(345,78,180,90,blue,"الفَهْم","فهمیدن");arrow(530,123,610,123);rect(615,78,100,90,green,"الكَلام","سخن");
+break;}
+case "gender":{
+rect(105,70,230,110,blue,"طالِبٌ","مذکّر");rect(425,70,230,110,pink,"طالِبَةٌ","مؤنّث");
+svgText(svg,380,35,"جنس دستوری اسم را تشخیص بده");
+break;}
+case "dual":{
+rect(70,80,170,90,blue,"هذانِ","دو مذکّر");rect(295,80,170,90,pink,"هاتانِ","دو مؤنّث");rect(520,80,170,90,green,"اِثنانِ","دو مورد");
+svgText(svg,380,210,"مثنّی یعنی دقیقاً دو مورد");
+break;}
+case "plural":{
+nodeCircle(200,100,28,blue,"هذا","مفرد");nodeCircle(380,100,28,pink,"هذان","مثنّی");nodeCircle(570,100,38,green,"هؤلاء","جمع");
+svgText(svg,380,195,"مفرد ← مثنّی ← جمع");
+break;}
+case "yesno":{
+rect(250,45,260,65,purple,"هل أنتَ طالِب؟","پرسش بله / خیر");arrow(380,115,210,165,green);arrow(380,115,550,165,pink);
+rect(105,165,210,55,green,"نَعَم","بله");rect(445,165,210,55,pink,"لا","خیر");
+break;}
+case "person":{
+rect(245,55,270,70,purple,"مَن هذا؟","این کیست؟");arrow(380,127,380,158);rect(250,162,260,58,blue,"مُعَلِّمٌ","یک معلم");
+break;}
+case "object":{
+rect(245,55,270,70,blue,"ما هذا؟","این چیست؟");arrow(380,127,380,158);rect(250,162,260,58,green,"كِتابٌ","یک کتاب");
+break;}
+case "place":{
+rect(235,45,290,70,purple,"أينَ الكِتاب؟","کتاب کجاست؟");arrow(380,118,380,155);nodeCircle(380,185,30,green,"في","در");svgText(svg,380,235,"پاسخ باید مکان را مشخص کند");
+break;}
+case "quantity":{
+rect(230,40,300,65,purple,"كم كِتاباً؟","چند کتاب؟");arrow(380,110,380,145);rect(285,150,190,70,blue,"ثَلاثَةٌ","سه");
+break;}
+case "dialogue":{
+rect(40,80,190,65,blue,"السَّلامُ","سلام");rect(285,80,190,65,pink,"كَيْفَ حالُكَ؟","حالت چطور است؟");rect(530,80,190,65,green,"بِخَيْرٍ","خوبم");
+arrow(235,112,280,112);arrow(480,112,525,112);svgText(svg,380,190,"پرسش و پاسخ در مکالمه");
+break;}
+case "past12":{
+rect(85,65,250,90,blue,"ذَهَبْتُ","من رفتم");rect(425,65,250,90,pink,"ذَهَبْتَ","تو رفتی");
+svgText(svg,210,190,"أنا");svgText(svg,550,190,"أنتَ");
+break;}
+case "past3singular":{
+rect(85,65,250,90,blue,"ذَهَبَ","او رفت");rect(425,65,250,90,pink,"ذَهَبَتْ","او رفت");
+svgText(svg,210,190,"هُوَ · مذکّر");svgText(svg,550,190,"هِيَ · مؤنّث");
+break;}
+case "past1plural":{
+rect(210,50,340,65,blue,"ذَهَبْنا","ما رفتیم");arrow(380,118,380,150,pink);rect(210,155,340,65,pink,"ما ذَهَبْنا","ما نرفتیم");
+break;}
+case "past2plural":{
+rect(220,55,320,75,blue,"ذَهَبْتُم","شما رفتید");svgText(svg,380,180,"أَنْتُم · دوم‌شخص جمع");
+break;}
+case "past3plural":{
+rect(220,55,320,75,green,"ذَهَبوا","آن‌ها رفتند");svgText(svg,380,180,"هُمْ · سوم‌شخص جمع");
+break;}
+case "arabicreview":{
+flow(["ضمیر","فعل ماضی","قرینهٔ جمله","ترجمهٔ روان"]);break;}
 case "arabic":
 rect(40,85,100,75,purple,"هل","بله/خیر");
 rect(160,85,100,75,blue,"مَن","شخص");
