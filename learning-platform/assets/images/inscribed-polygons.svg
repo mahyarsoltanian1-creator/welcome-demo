@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="t d">
+<title id="t">دایرهٔ محاط در چندضلعی منتظم</title><desc id="d">مقایسهٔ دایرهٔ محاط در مربع و شش ضلعی منتظم و نشان دادن شعاع</desc>
+<defs><style>text{font-family:Tahoma,Arial,sans-serif;fill:#24324a}.h{font-size:28px;font-weight:700}.l{font-size:21px}.s{font-size:16px}</style></defs>
+<rect width="900" height="500" rx="28" fill="#f8fbff"/>
+<text x="225" y="55" text-anchor="middle" class="h">دایره در مربع</text><text x="675" y="55" text-anchor="middle" class="h">دایره در شش‌ضلعی</text>
+<rect x="65" y="105" width="320" height="320" fill="#f7e7ec" stroke="#334d73" stroke-width="5"/>
+<circle cx="225" cy="265" r="158" fill="#fff" stroke="#d36a8e" stroke-width="5"/>
+<line x1="225" y1="265" x2="383" y2="265" stroke="#267b8a" stroke-width="4"/><circle cx="225" cy="265" r="6" fill="#267b8a"/>
+<polygon points="675,100 813,180 813,340 675,420 537,340 537,180" fill="#f7e7ec" stroke="#334d73" stroke-width="5"/>
+<circle cx="675" cy="260" r="138" fill="#fff" stroke="#d36a8e" stroke-width="5"/>
+<line x1="675" y1="260" x2="813" y2="260" stroke="#267b8a" stroke-width="4"/><circle cx="675" cy="260" r="6" fill="#267b8a"/>
+<text x="225" y="460" text-anchor="middle" class="l">شعاع دایره با فاصلهٔ مرکز تا ضلع مرتبط است</text><text x="675" y="460" text-anchor="middle" class="l">دایره به ضلع‌ها مماس است</text>
+</svg>
