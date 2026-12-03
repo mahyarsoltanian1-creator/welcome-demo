@@ -6690,9 +6690,7 @@ window.RahDaneshCourseContent = {
         "review": "پیام فصل را با یک شاهد از متن توضیح بده و میان معنای مستقیم و برداشت ادبی تفاوت بگذار."
       }
     ]
-  }
-,
-
+  },
   "7-gifted-math": {
     "name": "ریاضیات تکمیلی هفتم | استعداد درخشان",
     "edition": "چاپ تکمیلی ۱۴۰۵–۱۴۰۶",
@@ -7022,10 +7020,7 @@ window.RahDaneshCourseContent = {
         ]
       }
     ]
-  }
-
-,
-
+  },
   "8-gifted-math": {
     "name": "ریاضیات تکمیلی هشتم | استعداد درخشان",
     "edition": "چاپ تکمیلی ۱۴۰۵–۱۴۰۶",
@@ -7418,7 +7413,11 @@ window.RahDaneshCourseContent = {
         "diagram": {
           "type": "custom-flow",
           "title": "نقشهٔ تصویری: عددهای حقیقی و قدرمطلق",
-          "steps": "[گویا و گنگ,محور اعداد,قدر مطلق]"
+          "steps": [
+            "گویا و گنگ",
+            "محور اعداد",
+            "قدر مطلق"
+          ]
         },
         "sections": [
           {
@@ -7455,7 +7454,11 @@ window.RahDaneshCourseContent = {
         "diagram": {
           "type": "custom-flow",
           "title": "نقشهٔ تصویری: عبارت‌های جبری و اتحادها",
-          "steps": "[مربع مجموع,مزدوج,تجزیه]"
+          "steps": [
+            "مربع مجموع",
+            "مزدوج",
+            "تجزیه"
+          ]
         },
         "sections": [
           {
@@ -7492,7 +7495,11 @@ window.RahDaneshCourseContent = {
         "diagram": {
           "type": "custom-flow",
           "title": "نقشهٔ تصویری: تجزیه و معادله‌های درجه‌دو مقدماتی",
-          "steps": "[عامل مشترک,سه‌جمله‌ای,حاصل‌ضرب صفر]"
+          "steps": [
+            "عامل مشترک",
+            "سه‌جمله‌ای",
+            "حاصل‌ضرب صفر"
+          ]
         },
         "sections": [
           {
@@ -7529,7 +7536,11 @@ window.RahDaneshCourseContent = {
         "diagram": {
           "type": "custom-flow",
           "title": "نقشهٔ تصویری: تابع و رابطهٔ خطی",
-          "steps": "[جدول مقادیر,شیب,عرض از مبدأ]"
+          "steps": [
+            "جدول مقادیر",
+            "شیب",
+            "عرض از مبدأ"
+          ]
         },
         "sections": [
           {
@@ -7566,7 +7577,11 @@ window.RahDaneshCourseContent = {
         "diagram": {
           "type": "custom-flow",
           "title": "نقشهٔ تصویری: تشابه و مقیاس",
-          "steps": "[ضریب مقیاس,زاویه‌های متناظر,نسبت مساحت]"
+          "steps": [
+            "ضریب مقیاس",
+            "زاویه‌های متناظر",
+            "نسبت مساحت"
+          ]
         },
         "sections": [
           {
@@ -7603,7 +7618,11 @@ window.RahDaneshCourseContent = {
         "diagram": {
           "type": "custom-flow",
           "title": "نقشهٔ تصویری: چندضلعی منتظم و دایره",
-          "steps": "[زاویهٔ خارجی,زاویهٔ مرکزی,کمان]"
+          "steps": [
+            "زاویهٔ خارجی",
+            "زاویهٔ مرکزی",
+            "کمان"
+          ]
         },
         "sections": [
           {
@@ -7640,7 +7659,11 @@ window.RahDaneshCourseContent = {
         "diagram": {
           "type": "custom-flow",
           "title": "نقشهٔ تصویری: ترکیب و مدل‌سازی مسئله‌های چالشی",
-          "steps": "[داده‌ها,حالت‌بندی,کنترل پاسخ]"
+          "steps": [
+            "داده‌ها",
+            "حالت‌بندی",
+            "کنترل پاسخ"
+          ]
         },
         "sections": [
           {
@@ -7671,10 +7694,7 @@ window.RahDaneshCourseContent = {
         "review": "روش حل را با زبان خودت توضیح بده؛ سپس جواب را با یک راه دوم یا با جای‌گذاری کنترل کن."
       }
     ]
-  }
-
-,
-
+  },
   "7-gifted-science": {
     "name": "علوم تجربی تکمیلی هفتم | استعداد درخشان",
     "edition": "چاپ تکمیلی ۱۴۰۵–۱۴۰۶",
@@ -8768,10 +8788,7 @@ window.RahDaneshCourseContent = {
         "review": "پدیده را با یک مدل یا شکل توضیح بده؛ سپس پاسخ نمونه را با داده‌های سؤال کنترل کن."
       }
     ]
-  }
-
-,
-
+  },
   "7-gifted-literature": {
     "name": "فارسی و نگارش تکمیلی هفتم | استعداد درخشان",
     "edition": "چاپ تکمیلی ۱۴۰۵–۱۴۰۶",
@@ -9537,5 +9554,4 @@ window.RahDaneshCourseContent = {
       }
     ]
   }
-
 };
