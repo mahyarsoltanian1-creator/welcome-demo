@@ -92,7 +92,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <div class="note" id="sourceNote">درس‌نامه‌ها بر اساس منابع آموزشی و PDF رسمی کتاب تکمیل می‌شوند. متن توضیحات با بیان آموزشی مستقل نوشته خواهد شد.</div>
 </section>
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
-<script src="../data/course-content.js?v=20261203-7"></script>
+<script src="../data/course-content.js?v=20261203-8"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -405,11 +405,44 @@ default:flow(["موضوع","توضیح مفهومی","مثال","خودآزما�
 fig.appendChild(svg);
 return fig;
 }
-function selectChapter(index,shouldScroll=true){
+function openUnitPage(index){
 if(!course || index<0 || index>=course.chapters.length)return;
-document.querySelectorAll(".chapter-btn").forEach((b,i)=>b.classList.toggle("active",i===index));
-renderDetail(course.chapters[index],index);
-if(shouldScroll)detail.scrollIntoView({behavior:"smooth",block:"start"});
+const params=new URLSearchParams(location.search);
+params.set("unit",String(index+1));
+location.href=location.pathname+"?"+params.toString();
+}
+function renderBookCatalog(){
+chapterList.classList.remove("hidden");
+document.querySelector(".section-heading").classList.remove("hidden");
+document.getElementById("sourceNote").classList.remove("hidden");
+detail.classList.add("hidden");
+course.chapters.forEach((chapter,index)=>{
+const button=document.createElement("button");button.type="button";button.className="chapter-btn";
+button.innerHTML="<span>"+(chapter.isSupplementary?"مطالعه و مرور":(course.unitLabel || "فصل")+" "+(index+1))+" · "+chapter.title+"</span><small>"+(chapter.sections?chapter.sections.length:0)+" زیرعنوان توضیح‌دار · مثال و خودآزمایی</small>";
+button.addEventListener("click",()=>openUnitPage(index));
+chapterList.appendChild(button);
+});
+}
+function renderUnitPage(index){
+if(index<0 || index>=course.chapters.length){
+document.querySelector(".section-heading").classList.add("hidden");
+chapterList.classList.add("hidden");
+detail.classList.remove("hidden");
+detail.innerHTML='<div class="empty-state">این فصل یا درس پیدا نشد. از فهرست کتاب یکی را انتخاب کن.</div>';
+return;
+}
+document.querySelector(".section-heading").classList.add("hidden");
+chapterList.classList.add("hidden");
+document.getElementById("sourceNote").classList.add("hidden");
+const params=new URLSearchParams(location.search);
+params.delete("unit");
+const back=document.createElement("a");back.className="back-link";back.href=location.pathname+"?"+params.toString();back.textContent="← بازگشت به فهرست کتاب";
+document.querySelector(".course-breadcrumb").append(document.createTextNode("  ←  "),back);
+const chapter=course.chapters[index];
+const unitLabel=chapter.isSupplementary?"مطالعه و مرور":(course.unitLabel==="درس"?"درس "+(index+1):"فصل "+(index+1));
+document.getElementById("bookIntro").textContent=unitLabel+" · "+chapter.title+" · توضیحات چندبخشی، مثال و خودآزمایی";
+document.title="راه دانش | "+course.name+" | "+unitLabel;
+renderDetail(chapter,index);
 }
 function renderDetail(chapter,index){
 detail.innerHTML="";
@@ -477,10 +510,11 @@ const source=document.createElement("p");source.style.cssText="margin-top:13px;f
 source.textContent="صفحات کتاب درسی: "+chapter.sourcePages;detail.append(source);
 }
 const nav=document.createElement("div");nav.className="lesson-navigation";
-const prev=document.createElement("button");prev.type="button";prev.textContent="← بخش قبلی";
-prev.disabled=index===0;prev.addEventListener("click",()=>selectChapter(index-1));
-const next=document.createElement("button");next.type="button";next.textContent="بخش بعدی →";
-next.disabled=index===course.chapters.length-1;next.addEventListener("click",()=>selectChapter(index+1));
+const unitWord=course.unitLabel==="درس"?"درس":"فصل";
+const prev=document.createElement("button");prev.type="button";prev.textContent="← "+unitWord+" قبلی";
+prev.disabled=index===0;prev.addEventListener("click",()=>openUnitPage(index-1));
+const next=document.createElement("button");next.type="button";next.textContent=unitWord+" بعدی →";
+next.disabled=index===course.chapters.length-1;next.addEventListener("click",()=>openUnitPage(index+1));
 nav.append(prev,next);detail.append(nav);
 detail.classList.remove("hidden");
 }
@@ -489,15 +523,14 @@ if(course){
 document.getElementById("bookTitle").textContent=course.name;
 document.getElementById("crumbBook").textContent=course.name;
 document.title="راه دانش | "+course.name;
-document.getElementById("bookIntro").textContent=(course.unitLabel==="درس"?"درس‌نامهٔ درس‌به‌درس، تیترهای مستقل و توضیحات کامل ":"درس‌نامهٔ فصل‌به‌فصل، تیترهای مستقل و توضیحات کامل ")+course.name;
+document.getElementById("bookIntro").textContent=(course.unitLabel==="درس"?"فهرست درس‌ها و درس‌نامه‌های مستقل ":"فهرست فصل‌ها و درس‌نامه‌های مستقل ")+course.name;
 if(course.edition){const meta=document.createElement("div");meta.className="note";meta.textContent=course.edition+" · "+course.sourcePageNote;document.querySelector(".course-breadcrumb").after(meta);}
-course.chapters.forEach((chapter,index)=>{
-const button=document.createElement("button");button.type="button";button.className="chapter-btn";
-button.innerHTML="<span>"+(chapter.isSupplementary?"مطالعه و مرور":(course.unitLabel || "فصل")+" "+(index+1))+" · "+chapter.title+"</span><small>"+(chapter.sections?chapter.sections.length:0)+" زیرعنوان توضیح‌دار · مثال و خودآزمایی</small>";
-button.addEventListener("click",()=>selectChapter(index));
-chapterList.appendChild(button);
-});
-if(course.chapters.length)selectChapter(0,false);
+const requestedUnit=Number(qs.get("unit"));
+if(qs.has("unit") && Number.isInteger(requestedUnit) && requestedUnit>=1){
+renderUnitPage(requestedUnit-1);
+}else{
+renderBookCatalog();
+}
 }else{
 document.getElementById("bookIntro").textContent="این صفحه، محیط اختصاصی "+title+" است.";
 const msg=document.createElement("div");msg.className="empty-state";
