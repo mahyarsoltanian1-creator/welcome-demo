@@ -49,6 +49,28 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 .lesson-example{margin-top:14px;padding:13px 15px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
 .lesson-example strong,.lesson-check strong{display:block;color:var(--purple);font-size:12px;margin-bottom:7px}
 .lesson-example p,.lesson-check p{font-size:13px;line-height:2.35}
+.learn-panel{margin:16px 0;padding:16px 18px;border:1px solid var(--line);border-radius:17px;background:var(--card);box-shadow:0 6px 20px rgba(72,65,123,.035)}
+.learn-panel h4{margin:0 0 10px;color:var(--purple);font-size:14px}
+.learn-panel p{margin:8px 0;font-size:13px;line-height:2.35;white-space:pre-line}
+.learn-panel ul,.learn-panel ol{margin:0;padding:0 20px 0 0}
+.learn-panel li{padding:4px 0;font-size:12px;line-height:2.25}
+.learn-panel.objectives{border-right:5px solid #6b9bca}
+.learn-panel.key-points{border-right:5px solid #8b7de2}
+.learn-panel.secondary-points{border-right:5px solid #67a88f}
+.learn-panel.common-errors{border-right:5px solid #d59a68}
+.chapter-image{margin:18px 0;padding:12px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.chapter-image img{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:12px;background:#f8fbff}
+.chapter-image figcaption{padding:10px 5px 2px;font-size:12px;line-height:2.2;color:var(--muted)}
+.chapter-image .image-caption{color:var(--ink);font-weight:600}
+.chapter-image .image-credit{display:block;font-size:10px}
+.chapter-image a{color:var(--purple);text-decoration:underline}
+.lesson-expansion{margin-top:13px;padding:13px 15px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.lesson-expansion strong{display:block;margin-bottom:8px;color:var(--purple);font-size:12px}
+.lesson-expansion p{margin:7px 0;font-size:12px;line-height:2.35}
+.lesson-transfer{margin-top:10px;padding:11px 13px;border-radius:12px;background:rgba(91,159,210,.08);font-size:12px;line-height:2.2}
+.lesson-takeaway{margin-top:10px;padding:10px 13px;border-right:4px solid #65a38c;border-radius:10px;background:rgba(101,163,140,.08);font-size:12px;line-height:2.2}
+@media(max-width:680px){.learn-panel{padding:13px}.chapter-image img{max-height:320px}}
+
 .lesson-solution{margin-top:12px;padding:13px 15px;border:1px dashed var(--line);border-radius:14px;background:var(--soft)}.lesson-solution strong{display:block;color:var(--purple);font-size:12px;margin-bottom:8px}.lesson-solution ol{margin:0;padding:0 20px 0 0}.lesson-solution li{padding:3px 0;color:var(--ink);font-size:12px;line-height:2.2}
 .lesson-check{margin-top:13px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 .lesson-check summary{list-style:none;padding:12px 15px;cursor:pointer;color:var(--ink);font-weight:800;font-size:12px}
@@ -93,7 +115,8 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <div class="note" id="sourceNote">درس‌نامه‌ها بر اساس منابع آموزشی و PDF رسمی کتاب تکمیل می‌شوند. متن توضیحات با بیان آموزشی مستقل نوشته خواهد شد.</div>
 </section>
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
-<script src="../data/course-content.js?v=20261203-15"></script>
+<script src="../data/course-content.js?v=20261203-16"></script>
+<script src="../data/lesson-enhancements.js?v=20261203-16"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -446,8 +469,34 @@ document.getElementById("bookIntro").textContent=unitLabel+" · "+chapter.title+
 document.title="راه دانش | "+course.name+" | "+unitLabel;
 renderDetail(chapter,index);
 }
+function makeLearningPanel(title,items,kind){
+if(!Array.isArray(items)||!items.length)return null;
+const box=document.createElement("section");box.className="learn-panel "+(kind||"");
+const h=document.createElement("h4");h.textContent=title;box.appendChild(h);
+const list=document.createElement("ul");
+items.forEach(item=>{const li=document.createElement("li");li.textContent=item;list.appendChild(li);});
+box.appendChild(list);return box;
+}
+function makeLearningParagraphs(title,paragraphs,kind){
+if(!Array.isArray(paragraphs)||!paragraphs.length)return null;
+const box=document.createElement("section");box.className="learn-panel "+(kind||"");
+const h=document.createElement("h4");h.textContent=title;box.appendChild(h);
+paragraphs.forEach(value=>{const p=document.createElement("p");p.textContent=value;box.appendChild(p);});
+return box;
+}
+function makeChapterImage(image){
+if(!image||!image.src)return null;
+const fig=document.createElement("figure");fig.className="chapter-image";
+const img=document.createElement("img");img.src=image.src;img.alt=image.alt||"تصویر آموزشی";img.loading="lazy";img.decoding="async";fig.appendChild(img);
+const cap=document.createElement("figcaption");
+const desc=document.createElement("div");desc.className="image-caption";desc.textContent=image.caption||image.alt||"تصویر آموزشی";cap.appendChild(desc);
+const credit=document.createElement("small");credit.className="image-credit";credit.textContent="پدیدآورنده: "+(image.credit||"نامشخص")+" · مجوز: "+(image.license||"شرایط منبع را ببینید");cap.appendChild(credit);
+if(image.source){const link=document.createElement("a");link.href=image.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="صفحهٔ منبع و اطلاعات مجوز";cap.appendChild(link);}
+fig.appendChild(cap);return fig;
+}
 function renderDetail(chapter,index){
 detail.innerHTML="";
+const extra=(window.RahDaneshEnhancements||{})[key]?.[index]||{};
 const kind=document.createElement("div");kind.className="unit-kind";
 kind.textContent=chapter.isSupplementary?"بخش مطالعه و مرور":(course.unitLabel==="درس"?"درس "+(index+1):"فصل "+(index+1));
 const h=document.createElement("h3");h.textContent=chapter.title;
@@ -456,11 +505,17 @@ const intro=document.createElement("section");intro.className="chapter-intro";
 const introHead=document.createElement("h4");introHead.textContent="نگاه کلی به "+(course.unitLabel==="درس"?"درس":"فصل");
 const expl=document.createElement("p");expl.textContent=chapter.explanation||"در این بخش، مفاهیم اصلی را گام‌به‌گام بررسی می‌کنیم.";
 intro.append(introHead,expl);detail.append(intro);
+const objectives=makeLearningPanel("هدف‌های یادگیری",extra.objectives,"objectives");if(objectives)detail.append(objectives);
+const prereq=makeLearningPanel("پیش‌نیازهای این فصل",extra.prerequisites,"");
+if(prereq)detail.append(prereq);
 if(chapter.diagram){const visual=makeDiagram(chapter.diagram);if(visual)detail.append(visual);}
+const imageBox=makeChapterImage(extra.image);if(imageBox)detail.append(imageBox);
+const keyPoints=makeLearningPanel("نکات کلیدی",extra.keyPoints,"key-points");if(keyPoints)detail.append(keyPoints);
+const deep=makeLearningParagraphs("شرح تکمیلی و پیوند مفاهیم",extra.deepDive,"");if(deep)detail.append(deep);
 if(Array.isArray(chapter.sections)&&chapter.sections.length){
 const toc=document.createElement("nav");toc.className="lesson-toc";toc.setAttribute("aria-label","فهرست زیرعنوان‌های درس");
-chapter.sections.forEach((s,i)=>{
-const b=document.createElement("button");b.type="button";b.textContent=(i+1)+" ـ "+s.title;
+chapter.sections.forEach((section,i)=>{
+const b=document.createElement("button");b.type="button";b.textContent=(i+1)+" ـ "+section.title;
 b.addEventListener("click",()=>{const target=document.getElementById("lesson-section-"+i);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});});
 toc.appendChild(b);
 });
@@ -473,6 +528,15 @@ const sh=document.createElement("h4");sh.textContent=section.title;
 head.append(no,sh);
 const body=document.createElement("p");body.className="section-body";body.textContent=section.body;
 box.append(head,body);
+const sectionExtra=extra.sections?.[i];
+if(sectionExtra){
+const expansion=document.createElement("div");expansion.className="lesson-expansion";
+const expHead=document.createElement("strong");expHead.textContent="توضیح چندلایه و تحلیل دقیق‌تر";expansion.appendChild(expHead);
+(sectionExtra.deepNotes||[]).forEach(note=>{const p=document.createElement("p");p.textContent=note;expansion.appendChild(p);});
+box.appendChild(expansion);
+if(sectionExtra.keyTakeaway){const take=document.createElement("div");take.className="lesson-takeaway";take.textContent=sectionExtra.keyTakeaway;box.appendChild(take);}
+if(sectionExtra.transferPrompt){const transfer=document.createElement("div");transfer.className="lesson-transfer";transfer.textContent="تمرین انتقال یادگیری: "+sectionExtra.transferPrompt;box.appendChild(transfer);}
+}
 if(section.example){
 const ex=document.createElement("div");ex.className="lesson-example";
 const exHead=document.createElement("strong");exHead.textContent="مثال آموزشی";
@@ -499,9 +563,13 @@ detail.appendChild(box);
 }else{
 const noContent=document.createElement("div");noContent.className="empty-state";noContent.textContent="برای این فصل هنوز زیرعنوان‌های تفصیلی ثبت نشده‌اند.";detail.appendChild(noContent);
 }
+const secondary=makeLearningPanel("نکات تکمیلی و فرعی",extra.secondaryPoints,"secondary-points");if(secondary)detail.append(secondary);
+const study=makeLearningPanel("مسیر پیشنهادی مطالعه",extra.studyPath,"");if(study)detail.append(study);
+const errors=makeLearningPanel("خطاهای رایج و راه پیشگیری",extra.commonErrors,"common-errors");if(errors)detail.append(errors);
+if(extra.chapterReview){const review=makeLearningParagraphs("بازبینی و تثبیت یادگیری",[extra.chapterReview],"");if(review)detail.append(review);}
 if(chapter.review){
 const summary=document.createElement("section");summary.className="lesson-summary";
-const label=document.createElement("strong");label.textContent="جمع‌بندی و مرور";
+const label=document.createElement("strong");label.textContent="جمع‌بندی درس‌نامه";
 const p=document.createElement("p");p.textContent=chapter.review;summary.append(label,p);detail.append(summary);
 }
 if(chapter.advanced){
