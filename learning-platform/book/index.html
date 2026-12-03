@@ -92,7 +92,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <div class="note" id="sourceNote">درس‌نامه‌ها بر اساس منابع آموزشی و PDF رسمی کتاب تکمیل می‌شوند. متن توضیحات با بیان آموزشی مستقل نوشته خواهد شد.</div>
 </section>
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
-<script src="../data/course-content.js?v=20261203-5"></script>
+<script src="../data/course-content.js?v=20261203-6"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -424,6 +424,9 @@ detail.classList.remove("hidden");
 }
 
 if(course){
+document.getElementById("bookTitle").textContent=course.name;
+document.getElementById("crumbBook").textContent=course.name;
+document.title="راه دانش | "+course.name;
 document.getElementById("bookIntro").textContent=(course.unitLabel==="درس"?"درس‌نامهٔ درس‌به‌درس، تیترهای مستقل و توضیحات کامل ":"درس‌نامهٔ فصل‌به‌فصل، تیترهای مستقل و توضیحات کامل ")+course.name;
 if(course.edition){const meta=document.createElement("div");meta.className="note";meta.textContent=course.edition+" · "+course.sourcePageNote;document.querySelector(".course-breadcrumb").after(meta);}
 course.chapters.forEach((chapter,index)=>{
