@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" role="img" aria-labelledby="t d">
+<title id="t">چرخهٔ آب</title><desc id="d">تبخیر، تراکم، بارش، رواناب و نفوذ آب در زمین</desc>
+<defs><style>text{font-family:Tahoma,Arial,sans-serif;fill:#26364b}.h{font-size:29px;font-weight:700}.l{font-size:21px}.s{font-size:17px}.arr{stroke:#347fb0;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}</style><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L9 3 L0 6 Z" fill="#347fb0"/></marker></defs>
+<rect width="1000" height="520" rx="28" fill="#f4faff"/>
+<circle cx="120" cy="100" r="50" fill="#ffd569" stroke="#dea642" stroke-width="4"/>
+<path d="M290 125 C320 70 385 65 420 110 C465 88 520 105 528 145 C580 155 585 210 530 220 H320 C260 220 250 155 290 125 Z" fill="#dbe9f8" stroke="#83a6ca" stroke-width="4"/>
+<path d="M370 222 L350 290 M420 222 L400 300 M470 222 L450 290" stroke="#4d9bd0" stroke-width="6" stroke-linecap="round"/>
+<path d="M35 380 C140 320 210 320 300 380 C390 450 500 450 610 380 C720 315 840 315 965 380 L965 490 H35 Z" fill="#d8c5a5" stroke="#a88a5b" stroke-width="3"/>
+<path d="M35 380 C160 320 240 340 350 390 C480 450 610 420 710 370 C810 330 895 345 965 380" fill="none" stroke="#4a9acc" stroke-width="16"/>
+<path d="M650 335 C700 270 780 250 850 280" class="arr" marker-end="url(#ar)"/>
+<path d="M175 300 C190 235 220 185 260 155" class="arr" marker-end="url(#ar)"/>
+<path d="M535 160 C610 140 675 160 715 210" class="arr" marker-end="url(#ar)"/>
+<path d="M720 250 C700 295 680 325 650 355" class="arr" marker-end="url(#ar)"/>
+<path d="M290 420 C330 445 355 445 390 425" stroke="#357aa2" stroke-width="4" fill="none" marker-end="url(#ar)"/>
+<text x="120" y="180" text-anchor="middle" class="l">انرژی خورشید</text><text x="395" y="90" text-anchor="middle" class="l">تراکم و تشکیل ابر</text><text x="450" y="315" text-anchor="middle" class="l">بارش</text><text x="195" y="290" text-anchor="middle" class="l">تبخیر</text><text x="790" y="265" text-anchor="middle" class="l">رواناب</text><text x="470" y="475" text-anchor="middle" class="l">نفوذ آب در خاک و ذخیرهٔ زیرزمینی</text>
+</svg>
