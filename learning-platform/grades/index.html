@@ -41,7 +41,8 @@ h1{margin:16px 0 9px;font-size:clamp(29px,5vw,48px);line-height:1.55;letter-spac
 <button class="theme-option" data-theme-choice="cream" aria-pressed="false"><i class="theme-dot" style="background:#e9d8a8"></i> کرم</button>
 </div></section></section>
 <section class="panel hidden" id="branchPanel"><div class="section-heading"><div class="step">۲</div><div><h2>رشته‌ات را انتخاب کن</h2><p>برای مشاهدهٔ کتاب‌های تخصصی این پایه، رشتهٔ تحصیلی را مشخص کن.</p></div></div><div class="branch-grid" id="branchGrid"></div></section>
-<section class="panel" id="booksPanel"><div class="books-head"><h2>کتاب‌های این پایه</h2><span class="nav-tag" id="catalogLabel"></span></div><div class="book-grid" id="bookGrid"></div><div class="note">با انتخاب هر کتاب، یک صفحهٔ جداگانه با نشانی اختصاصی همان کتاب باز می‌شود. محتوای کامل درس‌نامه‌ها پس از تطبیق با PDF رسمی کتاب تکمیل خواهد شد.</div><a class="back-link" href="../">← بازگشت به انتخاب پایه</a></section>
+<section class="panel" id="booksPanel"><div class="books-head"><h2>کتاب‌های این پایه</h2><span class="nav-tag" id="catalogLabel"></span></div><div class="book-grid" id="bookGrid"></div><div class="note">با انتخاب هر کتاب، یک صفحهٔ جداگانه با نشانی اختصاصی همان کتاب باز می‌شود. محتوای هر کتاب پس از تطبیق با ساختار رسمی، با توضیح مستقل تکمیل می‌شود.</div><a class="back-link" href="../">← بازگشت به انتخاب پایه</a></section>
+<section class="panel hidden" id="giftedPanel"><div class="books-head"><div><h2>کتاب‌های استعداد درخشان</h2><p style="margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.9">مسیر تکمیلی در کنار کتاب درسی؛ با مثال‌های تحلیلی و چالش‌های سطح بالاتر</p></div><span class="nav-tag">مکمل کتاب درسی</span></div><div class="book-grid" id="giftedGrid"></div><div class="note">این درس‌نامه‌ها جایگزین کتاب‌های رسمی نیستند؛ آن‌ها را در کنار آموزش اصلی و به‌صورت مرحله‌ای مطالعه کن.</div></section>
 </main><footer class="wrap">راه دانش <b>✦</b> محیط آموزشی پایه</footer>
 <script>
 (function(){
@@ -73,7 +74,7 @@ $("gradeTitle").textContent="فضای آموزشی پایهٔ "+gradeNames[grade
 $("brandSub").textContent="میز کار پایهٔ "+gradeNames[grade];
 $("gradeIntro").textContent=grade>=10?"رشتهٔ تحصیلی‌ات را انتخاب کن تا کتاب‌های مربوط به آن را ببینی.":"یکی از کتاب‌های این پایه را انتخاب کن تا وارد محیط اختصاصی همان کتاب شوی.";
 }
-const readyCourses=new Set(["7-science","7-arabic","7-math","7-social","7-literature","8-math","8-science","8-social","8-arabic","9-math","9-science","9-literature","9-arabic"]);
+const readyCourses=new Set(["7-science","7-arabic","7-math","7-social","7-literature","8-math","8-science","8-social","8-arabic","9-math","9-science","9-literature","9-arabic","7-gifted-math","7-gifted-science","7-gifted-literature","8-gifted-math","8-gifted-science","8-gifted-literature","9-gifted-math","9-gifted-science","9-gifted-literature"]);
 function bookSlug(title,index){
 let slug="subject-"+index;
 if(title.includes("ریاضی")||title.includes("حسابان")||title.includes("هندسه")||title.includes("آمار"))slug="math";
@@ -119,12 +120,34 @@ small.textContent=ready?"درس‌نامهٔ مستقل، مثال و خودآز
 info.append(strong,small);item.append(icon,info);bookGrid.appendChild(item);
 });
 }
+function renderGiftedBooks(g){
+const grid=$("giftedGrid"),panel=$("giftedPanel");
+if(!grid||!panel||g<7||g>9)return;
+const books=[
+ {slug:"gifted-literature",title:"فارسی و نگارش تکمیلی",icon:"📖"},
+ {slug:"gifted-math",title:"ریاضیات تکمیلی",icon:"📐"},
+ {slug:"gifted-science",title:"علوم تجربی تکمیلی",icon:"🔬"}
+];
+grid.innerHTML="";
+books.forEach(book=>{
+const ready=readyCourses.has(g+"-"+book.slug);
+const item=document.createElement(ready?"a":"div");item.className="book-card"+(ready?"":" pending");
+if(ready){const params=new URLSearchParams({g:String(g),b:book.slug,t:book.title+" | استعداد درخشان"});item.href="../book/?"+params.toString();}
+else{item.setAttribute("aria-disabled","true");}
+const icon=document.createElement("span");icon.className="book-icon";icon.textContent=book.icon;
+const info=document.createElement("span"),strong=document.createElement("strong"),small=document.createElement("small");
+strong.textContent=book.title;small.textContent=ready?"درس‌نامهٔ تکمیلی، مثال حل‌شده و چالش":"محتوا در حال آماده‌سازی";
+info.append(strong,small);item.append(icon,info);grid.appendChild(item);
+});
+panel.classList.remove("hidden");
+}
 if(grade>=10){
 branchPanel.classList.remove("hidden");
 branchInfo.forEach(item=>{const a=document.createElement("a");a.className="branch-btn";a.href="?g="+grade+"&branch="+item.key;const icon=document.createElement("span");icon.className="branch-icon";icon.textContent=item.icon;const text=document.createElement("span");text.innerHTML="<b>"+item.title+"</b><small>"+item.desc+"</small>";a.append(icon,text);$("branchGrid").appendChild(a)});
 if(branch&&branchBooks[branch]&&branchBooks[branch][grade]){renderBooks(generalBooks(grade).concat(branchBooks[branch][grade]));branchPanel.classList.add("hidden")}
 else{booksPanel.classList.add("hidden");$("gradeIntro").textContent="یکی از سه رشتهٔ نظری را انتخاب کن."}
 }else if(gradeNames[grade])renderBooks(generalBooks(grade));
+if(grade>=7&&grade<=9&&!branch)renderGiftedBooks(grade);
 const buttons=[...document.querySelectorAll("[data-theme-choice]")]; // theme picker is shared across pages
 const allowed=["light","dark","blue","red","green","cream"];
 function apply(theme){if(!allowed.includes(theme))theme="light";document.documentElement.dataset.theme=theme;buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeChoice===theme)));try{localStorage.setItem("rah-danesh-theme",theme)}catch(e){}}
