@@ -21,7 +21,7 @@ main{padding:34px 0 70px}.hero{text-align:center;max-width:760px;margin:0 auto 2
 h1{margin:16px 0 9px;font-size:clamp(29px,5vw,48px);line-height:1.55;letter-spacing:-1px;font-weight:900}.gradient{color:#7765df;background:linear-gradient(90deg,#6e62d7,#529cd9,#d779a9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.hero p{margin:0 auto;max-width:620px;color:var(--muted);line-height:2.1;font-size:13px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:25px;padding:clamp(18px,4vw,29px);box-shadow:var(--shadow);backdrop-filter:blur(12px);margin-top:16px}.section-heading{display:flex;align-items:flex-start;gap:13px;margin-bottom:19px}.step{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border-radius:13px;background:#efedff;color:#7765df;font-weight:900}.section-heading h2{font-size:18px;margin:0 0 4px;font-weight:800}.section-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
 .grade-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.grade-btn,.book-card,.branch-btn{display:flex;align-items:center;gap:12px;text-align:right;padding:14px;border:1px solid var(--line);border-radius:17px;background:var(--card);color:var(--ink);cursor:pointer;font:700 13px "Vazirmatn",Tahoma,sans-serif;transition:transform .18s,border-color .18s,box-shadow .18s}.grade-btn{display:block;min-height:74px;text-align:center}.grade-btn small,.book-card small,.branch-btn small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}.grade-btn:hover,.book-card:hover,.branch-btn:hover{transform:translateY(-3px);border-color:#a99de9;box-shadow:0 8px 20px rgba(91,79,167,.09)}
-.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.book-card{min-height:76px;width:100%}.book-card strong{display:block;font-size:12px;font-weight:800}.book-icon,.branch-icon{display:grid;place-items:center;width:41px;height:41px;flex:0 0 41px;border-radius:13px;font-size:20px;background:#f2f0ff}
+.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.book-card{min-height:76px;width:100%}.book-card.pending{opacity:.72;cursor:not-allowed;border-style:dashed}.book-card.pending:hover{transform:none;box-shadow:none;border-color:var(--line)}.book-card strong{display:block;font-size:12px;font-weight:800}.book-icon,.branch-icon{display:grid;place-items:center;width:41px;height:41px;flex:0 0 41px;border-radius:13px;font-size:20px;background:#f2f0ff}
 .branch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.branch-btn{min-height:82px}.theme-picker{margin:20px auto 0;max-width:760px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--paper);text-align:right}.theme-picker-title{font-size:12px;font-weight:800;margin-bottom:10px}.theme-options{display:flex;flex-wrap:wrap;gap:8px}.theme-option{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;font:600 11px "Vazirmatn",Tahoma,sans-serif}.theme-option[aria-pressed="true"]{border:2px solid #7765df;padding:6px 9px}.theme-dot{width:15px;height:15px;display:inline-block;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
 .course-breadcrumb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;color:var(--muted);font-size:11px;margin-bottom:15px}.course-breadcrumb a{color:#7468c8;font-weight:700}.chapter-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.chapter-btn{width:100%;text-align:right;padding:14px;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);cursor:pointer;font:700 12px "Vazirmatn",Tahoma,sans-serif}.chapter-btn:hover,.chapter-btn.active{border-color:#9588e7;background:var(--soft)}.chapter-btn small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}.chapter-detail{margin-top:16px;padding:19px;border-radius:18px;border:1px solid var(--line);background:var(--soft)}.chapter-detail h3{margin:0 0 12px;font-size:17px}.chapter-detail h4{font-size:13px;margin:17px 0 8px}.chapter-detail p{font-size:12px;color:var(--ink);line-height:2.2;margin:0}.chapter-detail ul{margin:0;padding-right:20px;color:var(--ink);font-size:12px;line-height:2.2}.advanced-note{margin-top:15px;padding:13px 14px;border-right:4px solid #7765df;border-radius:12px;background:var(--card)}.advanced-note strong{display:block;color:#7765df;font-size:12px;margin-bottom:5px}.note{margin-top:17px;padding:13px 15px;border-radius:15px;color:var(--muted);background:var(--soft);font-size:11px;line-height:2}.empty-state{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px;line-height:2}.hidden{display:none!important}footer{padding:0 0 28px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:760px){.grade-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -73,7 +73,8 @@ $("gradeTitle").textContent="فضای آموزشی پایهٔ "+gradeNames[grade
 $("brandSub").textContent="میز کار پایهٔ "+gradeNames[grade];
 $("gradeIntro").textContent=grade>=10?"رشتهٔ تحصیلی‌ات را انتخاب کن تا کتاب‌های مربوط به آن را ببینی.":"یکی از کتاب‌های این پایه را انتخاب کن تا وارد محیط اختصاصی همان کتاب شوی.";
 }
-function openBook(title,index){
+const readyCourses=new Set(["7-science","7-arabic","8-math","8-science","9-math","9-science","9-literature","9-arabic"]);
+function bookSlug(title,index){
 let slug="subject-"+index;
 if(title.includes("ریاضی")||title.includes("حسابان")||title.includes("هندسه")||title.includes("آمار"))slug="math";
 else if(title.includes("علوم تجربی"))slug="science";
@@ -83,6 +84,11 @@ else if(title.includes("فیزیک"))slug="physics";
 else if(title.includes("فارسی")||title.includes("نگارش")||title.includes("علوم و فنون"))slug="literature";
 else if(title.includes("عربی"))slug="arabic";
 else if(title.includes("انگلیسی"))slug="english";
+return slug;
+}
+function openBook(title,index){
+const slug=bookSlug(title,index);
+if(!readyCourses.has(grade+"-"+slug))return;
 const params=new URLSearchParams({g:String(grade),b:slug,t:title});
 if(branch)params.set("branch",branch);
 location.href="../book/?"+params.toString();
@@ -91,9 +97,23 @@ function renderBooks(list){
 bookGrid.innerHTML="";
 $("catalogLabel").textContent="پایهٔ "+gradeNames[grade]+(branch?" | "+branchNames[branch]:"");
 list.forEach((title,i)=>{
-const a=document.createElement("a");a.className="book-card";a.href="../book/?"+new URLSearchParams({g:String(grade),b:(title.includes("ریاضی")||title.includes("هندسه")||title.includes("حسابان")||title.includes("آمار"))?"math":title.includes("علوم تجربی")?"science":title.includes("عربی")?"arabic":"generic",t:title,...(branch?{branch}: {})}).toString();
-const icon=document.createElement("span");icon.className="book-icon";icon.textContent=title.includes("ریاضی")||title.includes("هندسه")?"📐":title.includes("علوم")||title.includes("زیست")||title.includes("شیمی")||title.includes("فیزیک")?"🔬":title.includes("عربی")||title.includes("انگلیسی")?"🗣️":"📘";
-const info=document.createElement("span");const strong=document.createElement("strong");strong.textContent=title;const small=document.createElement("small");small.textContent="ورود به صفحهٔ اختصاصی کتاب";info.append(strong,small);a.append(icon,info);bookGrid.appendChild(a);
+const slug=bookSlug(title,i),ready=readyCourses.has(grade+"-"+slug);
+const item=document.createElement(ready?"a":"div");
+item.className="book-card"+(ready?"":" pending");
+if(ready){
+const params=new URLSearchParams({g:String(grade),b:slug,t:title});
+if(branch)params.set("branch",branch);
+item.href="../book/?"+params.toString();
+}else{
+item.setAttribute("aria-disabled","true");
+item.title="درس‌نامهٔ این کتاب در حال آماده‌سازی است";
+}
+const icon=document.createElement("span");icon.className="book-icon";
+icon.textContent=title.includes("ریاضی")||title.includes("هندسه")?"📐":title.includes("علوم")||title.includes("زیست")||title.includes("شیمی")||title.includes("فیزیک")?"🔬":title.includes("عربی")||title.includes("انگلیسی")?"🗣️":"📘";
+const info=document.createElement("span"),strong=document.createElement("strong"),small=document.createElement("small");
+strong.textContent=title;
+small.textContent=ready?"درس‌نامهٔ مستقل، مثال و خودآزمایی":"محتوا در حال آماده‌سازی";
+info.append(strong,small);item.append(icon,info);bookGrid.appendChild(item);
 });
 }
 if(grade>=10){
