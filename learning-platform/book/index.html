@@ -92,7 +92,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <div class="note" id="sourceNote">درس‌نامه‌ها بر اساس منابع آموزشی و PDF رسمی کتاب تکمیل می‌شوند. متن توضیحات با بیان آموزشی مستقل نوشته خواهد شد.</div>
 </section>
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
-<script src="../data/course-content.js?v=20261203-3"></script>
+<script src="../data/course-content.js?v=20261203-4"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -260,6 +260,75 @@ svgEl("line",{x1:380,y1:25,x2:380,y2:225,stroke:green,"stroke-width":2,"stroke-d
 arrow(180,35,380,125,blue);arrow(380,125,510,210,pink);
 svgText(svg,170,22,"محیط اول");svgText(svg,585,225,"محیط دوم");svgText(svg,395,28,"خط عمود");
 break;}
+case "science":flow(["پرسش","پیش‌بینی","آزمایش","داده‌ها","نتیجه"]);break;
+case "measurement":{
+svgEl("line",{x1:100,y1:145,x2:660,y2:145,stroke:ink,"stroke-width":5},svg);
+for(let i=0;i<=10;i++){const x=100+i*56;svgEl("line",{x1:x,y1:130,x2:x,y2:i%2===0?105:118,stroke:blue,"stroke-width":2});if(i%2===0)svgText(svg,x,82,String(i));}
+svgText(svg,380,190,"نمونهٔ مقیاس اندازه‌گیری");rect(505,202,130,30,green,"یکا: سانتی‌متر","");
+break;}
+case "particles":{
+const groups=[{x:55,label:"جامد",pts:[[0,0],[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]]},{x:295,label:"مایع",pts:[[0,0],[1,0],[2,1],[0,1],[1,2],[2,0],[0,2],[2,2]]},{x:535,label:"گاز",pts:[[0,0],[2,0],[1,1],[0,2],[2,2]]}];
+groups.forEach(g=>{rect(g.x,55,170,145,blue,g.label,"");g.pts.forEach(p=>nodeCircle(g.x+40+p[0]*43,92+p[1]*36,7,pink,"",""));});
+break;}
+case "materials":flow(["ویژگی ماده","سختی و استحکام","رسانایی","انتخاب برای کاربرد"]);break;
+case "mine":flow(["منبع معدنی","استخراج","فرآوری","محصول"]);break;
+case "watercycle":{
+svgEl("rect",{x:45,y:175,width:670,height:45,rx:14,fill:"rgba(91,159,210,.25)",stroke:blue,"stroke-width":2},svg);
+svgText(svg,380,200,"دریا و آب‌های سطحی");
+nodeCircle(170,70,37,blue,"تبخیر","");
+nodeCircle(380,55,43,pink,"میعان","");
+nodeCircle(590,75,38,green,"بارش","");
+arrow(210,85,330,62,blue);arrow(425,63,550,78,green);arrow(590,118,530,172,pink);arrow(210,172,170,110,blue);
+svgText(svg,380,232,"چرخهٔ پیوستهٔ آب");
+break;}
+case "groundwater":{
+svgEl("rect",{x:55,y:45,width:650,height:55,fill:"#d5b68b",opacity:.55,stroke:"#a88a60"},svg);
+svgEl("rect",{x:55,y:100,width:650,height:70,fill:"#c3a47e",opacity:.48,stroke:"#a88a60"},svg);
+svgEl("rect",{x:55,y:170,width:650,height:48,fill:"#65a9d8",opacity:.35,stroke:blue},svg);
+svgEl("line",{x1:55,y1:170,x2:705,y2:170,stroke:blue,"stroke-width":4,"stroke-dasharray":"7 5"},svg);
+svgText(svg,380,30,"سطح زمین");svgText(svg,380,147,"لایهٔ نفوذپذیر و آبخوان");svgText(svg,380,198,"ناحیهٔ اشباع از آب");
+svgEl("line",{x1:575,y1:45,x2:575,y2:190,stroke:ink,"stroke-width":5},svg);
+svgText(svg,620,120,"چاه","small-label");
+break;}
+case "energy":{
+rect(65,90,170,75,purple,"انرژی ورودی","الکتریکی");
+arrow(240,128,315,128);
+rect(320,90,150,75,blue,"وسیله","تبدیل انرژی");
+arrow(475,128,545,80,green);arrow(475,128,545,178,pink);
+rect(550,45,145,65,green,"خروجی مفید","نور/حرکت");rect(550,148,145,65,pink,"اتلاف","گرما/صدا");
+break;}
+case "heat-transfer":{
+rect(38,70,210,120,pink,"رسانش","تماس مستقیم");
+rect(275,70,210,120,blue,"همرفت","حرکت سیال");
+rect(512,70,210,120,green,"تابش","موج، بدون واسطه");
+svgText(svg,380,35,"سه راه انتقال گرما");
+break;}
+case "cell":{
+svgEl("ellipse",{cx:380,cy:125,rx:190,ry:95,fill:"rgba(91,159,210,.12)",stroke:blue,"stroke-width":5},svg);
+nodeCircle(380,125,43,pink,"هسته","");
+nodeCircle(250,95,13,green,"","");nodeCircle(485,85,12,green,"","");nodeCircle(285,165,10,green,"","");
+svgText(svg,380,235,"غشا، سیتوپلاسم و هسته");
+break;}
+case "nutrition":{
+rect(45,76,200,112,purple,"انرژی","کربوهیدرات و چربی");
+rect(280,76,200,112,blue,"ساخت و ترمیم","پروتئین");
+rect(515,76,200,112,green,"تنظیم","ویتامین، مواد معدنی و آب");
+break;}
+case "digestion":flow(["دهان","مری و معده","رودهٔ باریک","رودهٔ بزرگ"]);break;
+case "circulation":{
+nodeCircle(380,125,48,pink,"قلب","");
+arrow(330,105,155,60,blue);arrow(155,60,155,190,blue);arrow(155,190,330,145,blue);
+arrow(430,105,605,60,green);arrow(605,60,605,190,green);arrow(605,190,430,145,green);
+svgText(svg,150,30,"خون به بافت‌ها");svgText(svg,610,30,"بازگشت خون");
+break;}
+case "respiration":{
+rect(50,85,145,75,blue,"راه هوا","بینی و نای");
+arrow(200,122,275,122);
+nodeCircle(365,122,67,pink,"شش‌ها","");
+arrow(435,122,505,122);
+rect(510,85,190,75,green,"تبادل گازها","اکسیژن ↔ خون");
+svgText(svg,380,220,"ورود اکسیژن و خروج کربن‌دی‌اکسید");
+break;}
 case "arabic":
 rect(40,85,100,75,purple,"هل","بله/خیر");
 rect(160,85,100,75,blue,"مَن","شخص");
@@ -356,7 +425,7 @@ detail.classList.remove("hidden");
 
 if(course){
 document.getElementById("bookIntro").textContent=(course.unitLabel==="درس"?"درس‌نامهٔ درس‌به‌درس، تیترهای مستقل و توضیحات کامل ":"درس‌نامهٔ فصل‌به‌فصل، تیترهای مستقل و توضیحات کامل ")+course.name;
-if(course.edition){const meta=document.createElement("div");meta.className="note";meta.textContent=course.edition+" · "+course.sourcePageNote+(course.sourcePages?" · "+course.sourcePages:"");document.querySelector(".course-breadcrumb").after(meta);}
+if(course.edition){const meta=document.createElement("div");meta.className="note";meta.textContent=course.edition+" · "+course.sourcePageNote;document.querySelector(".course-breadcrumb").after(meta);}
 course.chapters.forEach((chapter,index)=>{
 const button=document.createElement("button");button.type="button";button.className="chapter-btn";
 button.innerHTML="<span>"+(chapter.isSupplementary?"مطالعه و مرور":(course.unitLabel || "فصل")+" "+(index+1))+" · "+chapter.title+"</span><small>"+(chapter.sections?chapter.sections.length:0)+" زیرعنوان توضیح‌دار · مثال و خودآزمایی</small>";
