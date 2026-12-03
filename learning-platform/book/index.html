@@ -49,6 +49,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 .lesson-example{margin-top:14px;padding:13px 15px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
 .lesson-example strong,.lesson-check strong{display:block;color:var(--purple);font-size:12px;margin-bottom:7px}
 .lesson-example p,.lesson-check p{font-size:13px;line-height:2.35}
+.lesson-solution{margin-top:12px;padding:13px 15px;border:1px dashed var(--line);border-radius:14px;background:var(--soft)}.lesson-solution strong{display:block;color:var(--purple);font-size:12px;margin-bottom:8px}.lesson-solution ol{margin:0;padding:0 20px 0 0}.lesson-solution li{padding:3px 0;color:var(--ink);font-size:12px;line-height:2.2}
 .lesson-check{margin-top:13px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
 .lesson-check summary{list-style:none;padding:12px 15px;cursor:pointer;color:var(--ink);font-weight:800;font-size:12px}
 .lesson-check summary::-webkit-details-marker{display:none}
@@ -92,7 +93,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <div class="note" id="sourceNote">درس‌نامه‌ها بر اساس منابع آموزشی و PDF رسمی کتاب تکمیل می‌شوند. متن توضیحات با بیان آموزشی مستقل نوشته خواهد شد.</div>
 </section>
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
-<script src="../data/course-content.js?v=20261203-13"></script>
+<script src="../data/course-content.js?v=20261203-14"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -477,6 +478,13 @@ const ex=document.createElement("div");ex.className="lesson-example";
 const exHead=document.createElement("strong");exHead.textContent="مثال آموزشی";
 const exText=document.createElement("p");exText.textContent=section.example;
 ex.append(exHead,exText);box.appendChild(ex);
+}
+if(Array.isArray(section.solutionSteps)&&section.solutionSteps.length){
+const solved=document.createElement("div");solved.className="lesson-solution";
+const solvedHead=document.createElement("strong");solvedHead.textContent=section.solutionTitle||"حل مرحله‌به‌مرحله";solved.appendChild(solvedHead);
+const steps=document.createElement("ol");
+section.solutionSteps.forEach(step=>{const li=document.createElement("li");li.textContent=step;steps.appendChild(li)});
+solved.appendChild(steps);box.appendChild(solved);
 }
 if(section.question){
 const check=document.createElement("details");check.className="lesson-check";
