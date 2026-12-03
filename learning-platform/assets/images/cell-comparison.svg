@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-labelledby="t d">
+<title id="t">مقایسه سلول گیاهی و جانوری</title><desc id="d">طرح آموزشی دو سلول با هسته، سیتوپلاسم، غشا، دیواره و کلروپلاست</desc>
+<defs><style>text{font-family:Tahoma,Arial,sans-serif;fill:#20304a}.head{font-size:30px;font-weight:700}.lab{font-size:21px}.small{font-size:17px}.lead{stroke:#43536b;stroke-width:2;fill:none}</style></defs>
+<rect width="1000" height="560" rx="28" fill="#f7fbff"/>
+<text x="260" y="52" text-anchor="middle" class="head">سلول گیاهی</text><text x="750" y="52" text-anchor="middle" class="head">سلول جانوری</text>
+<rect x="65" y="95" width="385" height="345" rx="34" fill="#eaf7d8" stroke="#548b52" stroke-width="12"/>
+<rect x="82" y="112" width="351" height="311" rx="25" fill="#f8ffe9" stroke="#8ab86b" stroke-width="5"/>
+<ellipse cx="259" cy="265" rx="91" ry="107" fill="#d9e7ff" stroke="#5d73b6" stroke-width="5"/>
+<circle cx="260" cy="258" r="36" fill="#879bd4"/><circle cx="270" cy="249" r="12" fill="#536cae"/>
+<rect x="115" y="140" width="62" height="25" rx="12" fill="#b5db63" stroke="#6b9842" stroke-width="3"/><rect x="330" y="152" width="62" height="25" rx="12" fill="#b5db63" stroke="#6b9842" stroke-width="3"/>
+<rect x="115" y="365" width="62" height="25" rx="12" fill="#b5db63" stroke="#6b9842" stroke-width="3"/><rect x="330" y="365" width="62" height="25" rx="12" fill="#b5db63" stroke="#6b9842" stroke-width="3"/>
+<ellipse cx="165" cy="235" rx="34" ry="16" fill="#eea565" stroke="#bd7645" stroke-width="3"/><ellipse cx="350" cy="285" rx="34" ry="16" fill="#eea565" stroke="#bd7645" stroke-width="3"/>
+<ellipse cx="745" cy="268" rx="170" ry="150" fill="#fff0df" stroke="#d08a54" stroke-width="6"/>
+<ellipse cx="745" cy="268" rx="155" ry="135" fill="#fff8ef" stroke="#e4b080" stroke-width="4"/>
+<ellipse cx="750" cy="264" rx="83" ry="91" fill="#d9e7ff" stroke="#5d73b6" stroke-width="5"/>
+<circle cx="752" cy="255" r="32" fill="#879bd4"/><circle cx="760" cy="249" r="11" fill="#536cae"/>
+<ellipse cx="640" cy="191" rx="34" ry="16" fill="#eea565" stroke="#bd7645" stroke-width="3"/><ellipse cx="845" cy="205" rx="34" ry="16" fill="#eea565" stroke="#bd7645" stroke-width="3"/><ellipse cx="650" cy="344" rx="34" ry="16" fill="#eea565" stroke="#bd7645" stroke-width="3"/><ellipse cx="845" cy="347" rx="34" ry="16" fill="#eea565" stroke="#bd7645" stroke-width="3"/>
+<path d="M259 151 L259 85 L110 85" class="lead"/><text x="105" y="77" text-anchor="start" class="lab">هسته</text>
+<path d="M150 154 L95 188" class="lead"/><text x="92" y="211" class="lab">کلروپلاست</text>
+<path d="M85 300 L28 300" class="lead"/><text x="25" y="330" class="lab">دیوارهٔ سلولی</text>
+<path d="M390 235 L470 205" class="lead"/><text x="475" y="201" class="lab">غشا</text>
+<path d="M750 170 L750 100 L860 100" class="lead"/><text x="865" y="107" class="lab">هسته</text>
+<path d="M850 340 L925 380" class="lead"/><text x="925" y="410" text-anchor="end" class="lab">غشای سلول</text>
+<text x="500" y="495" text-anchor="middle" class="small">هر دو سلول هسته، غشا و سیتوپلاسم دارند؛ دیواره و کلروپلاست از ویژگی‌های شاخص سلول گیاهی‌اند.</text>
+</svg>
