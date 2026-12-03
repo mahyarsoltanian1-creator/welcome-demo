@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="t d">
+<title id="t">مدل سادهٔ اتم</title><desc id="d">هسته شامل پروتون و نوترون و الکترون‌ها در پیرامون هسته</desc>
+<defs><style>text{font-family:Tahoma,Arial,sans-serif;fill:#25324a}.h{font-size:28px;font-weight:700}.l{font-size:20px}.s{font-size:16px}</style></defs>
+<rect width="760" height="520" rx="28" fill="#f7faff"/>
+<ellipse cx="365" cy="245" rx="255" ry="105" fill="none" stroke="#80a1d6" stroke-width="4"/>
+<ellipse cx="365" cy="245" rx="255" ry="105" fill="none" stroke="#80a1d6" stroke-width="4" transform="rotate(60 365 245)"/>
+<ellipse cx="365" cy="245" rx="255" ry="105" fill="none" stroke="#80a1d6" stroke-width="4" transform="rotate(-60 365 245)"/>
+<g><circle cx="344" cy="232" r="31" fill="#e36b75"/><circle cx="389" cy="245" r="31" fill="#6c8ed1"/><circle cx="359" cy="275" r="31" fill="#6c8ed1"/><circle cx="397" cy="201" r="31" fill="#e36b75"/></g>
+<g fill="#f0c84b" stroke="#9e842f" stroke-width="2"><circle cx="620" cy="245" r="14"/><circle cx="238" cy="95" r="14"/><circle cx="238" cy="395" r="14"/></g>
+<text x="365" y="251" text-anchor="middle" class="s" fill="#fff">هسته</text>
+<path d="M430 200 L540 135" stroke="#4c5d78" stroke-width="2"/><text x="545" y="130" class="l">پروتون (+)</text>
+<path d="M385 280 L530 350" stroke="#4c5d78" stroke-width="2"/><text x="540" y="360" class="l">نوترون (۰)</text>
+<path d="M620 245 L665 245" stroke="#4c5d78" stroke-width="2"/><text x="670" y="251" class="l">الکترون (−)</text>
+<text x="380" y="450" text-anchor="middle" class="h">مدل شماتیک آموزشی؛ نه به مقیاس واقعی</text>
+<text x="380" y="482" text-anchor="middle" class="s">بیشتر حجم اتم فضای پیرامون هسته است.</text>
+</svg>
