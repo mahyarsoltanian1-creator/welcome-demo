@@ -58,7 +58,7 @@ const branchInfo=[
 ];
 function generalBooks(g){
 if(g<=6){const b=["فارسی","نگارش فارسی","ریاضی","علوم تجربی","قرآن","هدیه‌های آسمان"];if(g>=3)b.push("مطالعات اجتماعی");return b}
-if(g<=9)return ["فارسی","نگارش","ریاضی","علوم تجربی","عربی","زبان انگلیسی","قرآن","پیام‌های آسمان","مطالعات اجتماعی","فرهنگ و هنر","کار و فناوری"];
+if(g<=9)return ["فارسی","نگارش","ریاضی","علوم تجربی","عربی","زبان انگلیسی","قرآن","پیام‌های آسمان","مطالعات اجتماعی"];
 const n=g-9;return ["فارسی "+n,"نگارش "+n,"عربی، زبان قرآن "+n,"دین و زندگی "+n,"زبان انگلیسی "+n]
 }
 const branchBooks={
@@ -85,8 +85,6 @@ function bookSlug(title,index){
  if(title.includes("زبان"))return "english";
  if(title.includes("قرآن"))return "quran";
  if(title.includes("پیام"))return "religion";
- if(title.includes("فرهنگ")||title.includes("هنر"))return "art";
- if(title.includes("فناوری"))return "technology";
  return "subject-"+index;
 }
 function openBook(title,index){
