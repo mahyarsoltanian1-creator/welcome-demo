@@ -102,6 +102,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 .deep-pages-toolbar small{display:block;color:var(--muted);font-size:11px;line-height:1.9;margin-top:3px}
 .deep-print-button{border:0;border-radius:12px;background:var(--purple);color:#fff;padding:11px 16px;font:800 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
 .deep-print-button:hover{filter:brightness(.96)}
+.deep-source-link{font-size:11px;color:var(--purple);text-decoration:underline;font-weight:700}
 .deep-print-page{position:relative;box-sizing:border-box;max-width:900px;min-height:920px;margin:18px auto;padding:30px 34px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 10px 28px rgba(50,45,95,.07);overflow:hidden}
 .deep-print-page:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#7765df,#5b9fd2,#5aab8a)}
 .deep-page-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:17px;border-bottom:1px solid var(--line)}
@@ -142,6 +143,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
  body.print-deep-pages .deep-page-footer{bottom:8mm!important;right:16mm!important;left:16mm!important}
  body.print-deep-pages .deep-page-question{break-inside:avoid}
  body.print-deep-pages .deep-page-question .deep-answer{display:block!important}
+ body.print-deep-pages .deep-page-question:not([open])>.deep-answer{display:block!important}
  body.print-deep-pages .lesson-visual svg{max-height:48mm!important}
 }
 
@@ -174,7 +176,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <script src="../data/general-grade10-content.js?v=20261204-5"></script>
 <script src="../data/upper-secondary-outlines.js?v=20261204-2"></script>
 <script src="../data/general-grades11-12-content.js?v=20261204-6"></script>
-<script src="../data/gifted-deep-pages-11-12.js?v=20261204-1"></script>
+<script src="../data/gifted-deep-pages-11-12.js?v=20261204-2"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -730,7 +732,7 @@ print.addEventListener("click",()=>{
  window.addEventListener("afterprint",reset,{once:true});
  window.print();
 });
-toolbar.append(titleBox,print);wrap.appendChild(toolbar);
+const source=document.createElement("a");source.className="deep-source-link";source.href=extra.sourceUrl||"#";source.target="_blank";source.rel="noopener noreferrer";source.textContent=extra.sourceUrl?"منبع رسمیِ تطبیق سرفصل‌ها":"مطالب تألیفی راه دانش";toolbar.append(titleBox,source,print);wrap.appendChild(toolbar);
 extra.pages.forEach((page,index)=>{
  const article=document.createElement("article");article.className="deep-print-page";
  const top=document.createElement("div");top.className="deep-page-top";
