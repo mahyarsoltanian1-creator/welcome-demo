@@ -94,6 +94,57 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 @media(max-width:560px){.lesson-section{padding:15px 13px}.lesson-visual{padding:8px}.lesson-navigation button{padding:9px 10px}}.chapter-detail ul{margin:0;padding-right:20px;color:var(--ink);font-size:12px;line-height:2.2}.advanced-note{margin-top:15px;padding:13px 14px;border-right:4px solid #7765df;border-radius:12px;background:var(--card)}.advanced-note strong{display:block;color:#7765df;font-size:12px;margin-bottom:5px}.note{margin-top:17px;padding:13px 15px;border-radius:15px;color:var(--muted);background:var(--soft);font-size:11px;line-height:2}.empty-state{text-align:center;color:var(--muted);padding:25px 10px;font-size:13px;line-height:2}.hidden{display:none!important}footer{padding:0 0 28px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:760px){.grade-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.wrap{width:calc(100% - 22px)}.topbar{padding-top:11px}.nav{border-radius:17px;padding:10px 12px}.nav-tag{font-size:10px}.grade-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.grade-btn{min-height:65px;font-size:12px}.book-grid,.branch-grid,.chapter-list{grid-template-columns:1fr}.panel{border-radius:21px;padding:18px 14px}main{padding-top:26px}}
+
+/* درس‌نامهٔ تفصیلی ده‌صفحه‌ای */
+.deep-pages{margin:24px 0 30px}
+.deep-pages-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.deep-pages-toolbar strong{font-size:14px;color:var(--ink)}
+.deep-pages-toolbar small{display:block;color:var(--muted);font-size:11px;line-height:1.9;margin-top:3px}
+.deep-print-button{border:0;border-radius:12px;background:var(--purple);color:#fff;padding:11px 16px;font:800 12px "Vazirmatn",Tahoma,sans-serif;cursor:pointer}
+.deep-print-button:hover{filter:brightness(.96)}
+.deep-print-page{position:relative;box-sizing:border-box;max-width:900px;min-height:920px;margin:18px auto;padding:30px 34px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 10px 28px rgba(50,45,95,.07);overflow:hidden}
+.deep-print-page:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(180deg,#7765df,#5b9fd2,#5aab8a)}
+.deep-page-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;margin-bottom:17px;border-bottom:1px solid var(--line)}
+.deep-page-number{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:32px;padding:0 9px;border-radius:10px;background:var(--soft);color:var(--purple);font-weight:900;font-size:12px}
+.deep-page-label{font-size:10px;color:var(--muted);font-weight:700}
+.deep-print-page h4{font-size:19px;line-height:1.8;margin:0 0 12px;color:var(--purple)}
+.deep-print-page p{font-size:13px;line-height:2.2;margin:9px 0;text-align:justify}
+.deep-page-bullets{margin:12px 0;padding:12px 24px 12px 12px;border-right:4px solid #6d9fc9;border-radius:12px;background:var(--soft)}
+.deep-page-bullets li{font-size:12px;line-height:2.15;margin:3px 0}
+.deep-page-formula{margin:13px 0;padding:12px 15px;border:1px dashed #9b8de5;border-radius:12px;background:rgba(119,101,223,.07);font-weight:800;text-align:center;direction:ltr;font-size:15px;line-height:1.8}
+.deep-page-example{margin:13px 0;padding:14px 16px;border:1px solid var(--line);border-right:4px solid #5aab8a;border-radius:13px;background:var(--soft)}
+.deep-page-example h5{margin:0 0 8px;font-size:13px;color:#43896d}
+.deep-page-example ol{margin:8px 0;padding:0 22px 0 0}
+.deep-page-example li{font-size:12px;line-height:2.05;margin:3px 0}
+.deep-page-result{margin-top:9px;padding:9px 11px;border-radius:10px;background:var(--card);font-weight:800;font-size:12px;line-height:1.9}
+.deep-page-questions{margin:14px 0}
+.deep-page-question{margin:9px 0;padding:10px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.deep-page-question summary{cursor:pointer;font-size:12px;font-weight:800;line-height:2;color:var(--ink)}
+.deep-page-question .deep-answer{padding:9px 3px 2px;color:var(--muted);font-size:12px;line-height:2.15}
+.deep-page-question .deep-answer strong{color:var(--purple)}
+.deep-page-note{margin-top:13px;padding:10px 13px;border-right:4px solid #d59a68;border-radius:10px;background:rgba(213,154,104,.09);font-size:11px;line-height:2}
+.deep-page-footer{position:absolute;bottom:15px;right:34px;left:34px;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:7px;color:var(--muted);font-size:9px}
+.deep-print-page .lesson-visual{margin:12px auto;max-width:100%;padding:8px}
+.deep-print-page .lesson-visual svg{max-height:230px}
+@page{size:A4;margin:0}
+@media print{
+ body.print-deep-pages{background:#fff!important;margin:0!important;padding:0!important}
+ body.print-deep-pages *{visibility:hidden!important}
+ body.print-deep-pages .deep-pages,body.print-deep-pages .deep-pages *{visibility:visible!important}
+ body.print-deep-pages .deep-pages{position:absolute!important;left:0!important;top:0!important;width:210mm!important;margin:0!important;padding:0!important}
+ body.print-deep-pages .deep-pages-toolbar{display:none!important}
+ body.print-deep-pages .deep-print-page{width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;margin:0!important;padding:14mm 16mm 17mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important;background:#fff!important;color:#171717!important}
+ body.print-deep-pages .deep-print-page:last-child{break-after:auto!important;page-break-after:auto!important}
+ body.print-deep-pages .deep-print-page h4{font-size:17pt!important;color:#342b72!important;margin-bottom:8mm!important}
+ body.print-deep-pages .deep-print-page p{font-size:10.5pt!important;line-height:1.75!important;margin:3mm 0!important;color:#222!important}
+ body.print-deep-pages .deep-page-bullets li,body.print-deep-pages .deep-page-example li{font-size:9.5pt!important;line-height:1.65!important}
+ body.print-deep-pages .deep-page-formula{font-size:12pt!important}
+ body.print-deep-pages .deep-page-footer{bottom:8mm!important;right:16mm!important;left:16mm!important}
+ body.print-deep-pages .deep-page-question{break-inside:avoid}
+ body.print-deep-pages .deep-page-question .deep-answer{display:block!important}
+ body.print-deep-pages .lesson-visual svg{max-height:48mm!important}
+}
+
 </style>
 </head>
 <title>راه دانش | محیط اختصاصی کتاب</title>
@@ -123,6 +174,7 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <script src="../data/general-grade10-content.js?v=20261204-5"></script>
 <script src="../data/upper-secondary-outlines.js?v=20261204-2"></script>
 <script src="../data/general-grades11-12-content.js?v=20261204-6"></script>
+<script src="../data/gifted-deep-pages-11-12.js?v=20261204-1"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -430,6 +482,166 @@ rect(520,85,100,75,purple,"كم","تعداد");
 rect(640,85,90,75,blue,"ماضی","گذشته");
 svgText(svg,380,36,"کلمهٔ پرسشی یا ساختار را در متن تشخیص بده");
 break;
+
+case "coordinate-graph":{
+  // دو نقطه و خط گذرنده از آن‌ها؛ شیب از نسبت تغییرات خوانده می‌شود.
+  for(let i=0;i<7;i++){const x=210+i*55;svgEl("line",{x1:x,y1:36,x2:x,y2:215,stroke:"rgba(80,80,120,.13)","stroke-width":1},svg);}
+  for(let i=0;i<5;i++){const y=55+i*38;svgEl("line",{x1:95,y1:y,x2:655,y2:y,stroke:"rgba(80,80,120,.13)","stroke-width":1},svg);}
+  svgEl("line",{x1:95,y1:190,x2:675,y2:190,stroke:ink,"stroke-width":3},svg);
+  svgEl("line",{x1:150,y1:225,x2:150,y2:25,stroke:ink,"stroke-width":3},svg);
+  arrow(150,190,620,55,blue);
+  nodeCircle(250,161,7,pink,"A","(۱،۲)");
+  nodeCircle(440,107,7,green,"B","(۳،۶)");
+  svgText(svg,675,207,"x");svgText(svg,132,22,"y");svgText(svg,380,235,"شیب = تغییر عمودی ÷ تغییر افقی");
+  break;
+}
+case "quadratic-parabola":{
+  svgEl("line",{x1:90,y1:180,x2:680,y2:180,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:380,y1:25,x2:380,y2:225,stroke:ink,"stroke-width":2},svg);
+  svgEl("path",{d:"M180 35 Q380 345 580 35",fill:"none",stroke:purple,"stroke-width":5},svg);
+  svgEl("line",{x1:380,y1:120,x2:380,y2:225,stroke:pink,"stroke-width":2,"stroke-dasharray":"6 5"},svg);
+  nodeCircle(380,180,7,green,"رأس","نمونه");
+  svgText(svg,600,205,"محور x");svgText(svg,397,28,"y");svgText(svg,380,238,"محور تقارن");
+  break;
+}
+case "mineral-extraction":{
+  flow(["سنگ معدن","جداسازی کانی","واکنش شیمیایی","فلز و بازیابی"]);
+  break;
+}
+case "electron-transfer":{
+  nodeCircle(175,120,54,pink,"Mg","۰");
+  nodeCircle(585,120,54,blue,"Cu²⁺","+۲");
+  arrow(245,105,505,105,green);
+  svgText(svg,375,75,"انتقال ۲ الکترون");
+  nodeCircle(175,205,36,green,"Mg²⁺","+۲");
+  nodeCircle(585,205,36,pink,"Cu","۰");
+  svgText(svg,375,225,"اکسایش Mg  ←  کاهش Cu²⁺");
+  break;
+}
+case "electric-field":{
+  nodeCircle(190,126,29,pink,"+Q","بار مثبت");
+  nodeCircle(570,126,29,blue,"−Q","بار منفی");
+  [0,1,2,3,4].forEach(i=>{
+    const yy=55+i*35;
+    svgEl("path",{d:"M220 126 C300 "+(yy-35)+", 450 "+(yy-35)+", 540 126",fill:"none",stroke:green,"stroke-width":2.5},svg);
+    arrow(500,yy+2,530,121,green);
+  });
+  svgText(svg,380,28,"جهت میدان از مثبت به منفی");
+  break;
+}
+case "conductor-surface":{
+  svgEl("path",{d:"M180 125 C190 55 255 40 380 78 C505 40 570 55 580 125 C570 195 505 210 380 172 C255 210 190 195 180 125 Z",fill:"rgba(91,159,210,.08)",stroke:blue,"stroke-width":4},svg);
+  [[205,105],[215,145],[250,67],[280,57],[480,57],[515,67],[545,105],[555,145],[515,185],[250,185]].forEach(p=>nodeCircle(p[0],p[1],5,pink,"",""));
+  svgText(svg,380,125,"رسانا");svgText(svg,380,25,"بار اضافی روی سطح قرار می‌گیرد");
+  arrow(580,125,665,125,green);svgText(svg,670,105,"میدان");
+  break;
+}
+case "capacitor":{
+  svgEl("line",{x1:300,y1:45,x2:300,y2:205,stroke:pink,"stroke-width":10},svg);
+  svgEl("line",{x1:460,y1:45,x2:460,y2:205,stroke:blue,"stroke-width":10},svg);
+  [70,105,140,175].forEach(y=>arrow(315,y,445,y,green));
+  svgText(svg,300,25,"+Q");svgText(svg,460,25,"−Q");
+  svgText(svg,380,230,"میدان تقریباً یکنواخت میان صفحات");
+  break;
+}
+case "function-mapping":{
+  svgText(svg,165,32,"دامنه");svgText(svg,590,32,"برد");
+  [65,125,185].forEach((y,i)=>nodeCircle(165,y,19,blue,["۱","۲","۳"][i],""));
+  [75,145,205].forEach((y,i)=>nodeCircle(590,y,19,pink,["۲","۴","۶"][i],""));
+  arrow(190,65,565,75,green);arrow(190,125,565,145,green);arrow(190,185,565,205,green);
+  svgText(svg,380,235,"هر ورودی دقیقاً یک خروجی دارد");
+  break;
+}
+case "function-inverse":{
+  svgEl("line",{x1:100,y1:190,x2:670,y2:190,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:380,y1:225,x2:380,y2:25,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:180,y1:215,x2:580,y2:35,stroke:green,"stroke-width":3,"stroke-dasharray":"7 6"},svg);
+  svgEl("line",{x1:180,y1:195,x2:550,y2:55,stroke:purple,"stroke-width":5},svg);
+  svgEl("line",{x1:210,y1:205,x2:510,y2:55,stroke:blue,"stroke-width":4},svg);
+  svgText(svg,560,35,"y=x");svgText(svg,575,78,"f");svgText(svg,505,145,"وارون");
+  break;
+}
+case "soap-micelle":{
+  nodeCircle(380,125,43,"#b58a54","چربی","ناقطبی");
+  for(let i=0;i<12;i++){
+    const a=i*Math.PI/6, cx=380+112*Math.cos(a), cy=125+88*Math.sin(a);
+    const tx=380+55*Math.cos(a), ty=125+43*Math.sin(a);
+    svgEl("line",{x1:tx,y1:ty,x2:cx-10*Math.cos(a),y2:cy-8*Math.sin(a),stroke:"#b58a54","stroke-width":5,"stroke-linecap":"round"},svg);
+    nodeCircle(cx,cy,12,blue,"−","سر");
+  }
+  svgText(svg,380,22,"سرهای آب‌دوست رو به آب");
+  svgText(svg,380,235,"دم‌های آب‌گریز رو به بخش چرب");
+  break;
+}
+case "micelle-cross-section":{
+  nodeCircle(380,125,42,"#c18a4d","روغن","چربی");
+  for(let i=0;i<16;i++){
+    const a=i*Math.PI/8, cx=380+118*Math.cos(a), cy=125+87*Math.sin(a);
+    const tx=380+57*Math.cos(a), ty=125+42*Math.sin(a);
+    svgEl("line",{x1:tx,y1:ty,x2:cx-12*Math.cos(a),y2:cy-9*Math.sin(a),stroke:"#b58a54","stroke-width":5,"stroke-linecap":"round"},svg);
+    nodeCircle(cx,cy,10,blue,"●","");
+  }
+  svgText(svg,380,25,"محیط آبی");
+  svgText(svg,380,230,"ناحیهٔ درونی آب‌گریز");
+  break;
+}
+case "hard-water":{
+  nodeCircle(145,105,34,blue,"Ca²⁺","آب سخت");
+  nodeCircle(615,105,34,blue,"Mg²⁺","آب سخت");
+  arrow(190,105,295,105,green);arrow(570,105,465,105,green);
+  rect(295,72,170,75,pink,"یون صابون","رسوب کم‌محلول");
+  svgText(svg,380,205,"کاهش شویندهٔ آزاد در محلول");
+  break;
+}
+case "colloid-comparison":{
+  const vessels=[130,380,630];
+  vessels.forEach((x,i)=>svgEl("rect",{x:x-75,y:65,width:150,height:125,rx:14,fill:"rgba(91,159,210,.08)",stroke:blue,"stroke-width":3},svg));
+  for(let i=0;i<22;i++){
+    const x=70+(i*37)%620,y=85+(i*29)%90;
+    nodeCircle(x,y,i%3===0?5:2,[pink,green,blue][i%3],"","");
+  }
+  svgText(svg,130,215,"محلول");svgText(svg,380,215,"کلوئید");svgText(svg,630,215,"سوسپانسیون");
+  break;
+}
+case "motion-line":{
+  svgEl("line",{x1:85,y1:130,x2:675,y2:130,stroke:ink,"stroke-width":3},svg);
+  for(let i=0;i<=6;i++){const x=100+i*90;svgEl("line",{x1:x,y1:119,x2:x,y2:141,stroke:ink,"stroke-width":2},svg);svgText(svg,x,160,String(i-2));}
+  nodeCircle(190,130,10,pink,"A","x₀");
+  nodeCircle(550,130,10,green,"B","x₁");
+  arrow(220,95,520,95,blue);svgText(svg,380,48,"جهت مثبت محور");
+  break;
+}
+case "motion-graphs":{
+  // Two simple plots: position-time is curved; velocity-time is a rising line.
+  svgEl("line",{x1:70,y1:105,x2:350,y2:105,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:100,y1:210,x2:100,y2:28,stroke:ink,"stroke-width":2},svg);
+  svgEl("path",{d:"M105 195 Q190 150 330 45",fill:"none",stroke:purple,"stroke-width":4},svg);
+  svgText(svg,210,22,"مکان ـ زمان");
+  svgEl("line",{x1:420,y1:105,x2:700,y2:105,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:450,y1:210,x2:450,y2:28,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:455,y1:185,x2:680,y2:45,stroke:green,"stroke-width":4},svg);
+  svgText(svg,565,22,"سرعت ـ زمان");
+  svgText(svg,210,230,"شیب: سرعت");svgText(svg,565,230,"شیب: شتاب");
+  break;
+}
+case "position-time":{
+  svgEl("line",{x1:90,y1:195,x2:670,y2:195,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:120,y1:220,x2:120,y2:30,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:130,y1:180,x2:610,y2:65,stroke:purple,"stroke-width":5},svg);
+  svgText(svg,670,215,"زمان");svgText(svg,120,20,"مکان");
+  svgText(svg,390,235,"شیب خط = سرعت");
+  break;
+}
+case "velocity-time":{
+  svgEl("line",{x1:90,y1:170,x2:670,y2:170,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:120,y1:220,x2:120,y2:28,stroke:ink,"stroke-width":2},svg);
+  svgEl("line",{x1:130,y1:195,x2:610,y2:55,stroke:green,"stroke-width":5},svg);
+  svgEl("path",{d:"M130 195 L610 55 L610 170 L130 170 Z",fill:"rgba(90,171,138,.16)",stroke:"none"},svg);
+  svgText(svg,670,190,"زمان");svgText(svg,120,20,"سرعت");
+  svgText(svg,390,235,"شیب = شتاب  ·  مساحت = جابه‌جایی");
+  break;
+}
+
 case "custom-flow":flow(diagram.steps||["موضوع","توضیح","مثال","خودآزمایی"]);break;
 default:flow(["موضوع","توضیح مفهومی","مثال","خودآزمایی"]);
 }
@@ -502,6 +714,73 @@ const credit=document.createElement("small");credit.className="image-credit";cre
 if(image.source){const link=document.createElement("a");link.href=image.source;link.target="_blank";link.rel="noopener noreferrer";link.textContent="صفحهٔ منبع و اطلاعات مجوز";cap.appendChild(link);}
 fig.appendChild(cap);return fig;
 }
+
+function renderDeepLessonPages(extra){
+if(!Array.isArray(extra.pages)||extra.pages.length!==10)return null;
+const wrap=document.createElement("section");wrap.className="deep-pages";
+const toolbar=document.createElement("div");toolbar.className="deep-pages-toolbar";
+const titleBox=document.createElement("div");
+const title=document.createElement("strong");title.textContent="درس‌نامهٔ تفصیلی ۱۰ صفحه‌ای";
+const sub=document.createElement("small");sub.textContent="هر صفحه یک بخش مستقل دارد؛ برای چاپ، فقط همین ده صفحه آماده می‌شود.";
+titleBox.append(title,sub);
+const print=document.createElement("button");print.type="button";print.className="deep-print-button";print.textContent="چاپ / ذخیره به PDF";
+print.addEventListener("click",()=>{
+ const reset=()=>document.body.classList.remove("print-deep-pages");
+ document.body.classList.add("print-deep-pages");
+ window.addEventListener("afterprint",reset,{once:true});
+ window.print();
+});
+toolbar.append(titleBox,print);wrap.appendChild(toolbar);
+extra.pages.forEach((page,index)=>{
+ const article=document.createElement("article");article.className="deep-print-page";
+ const top=document.createElement("div");top.className="deep-page-top";
+ const number=document.createElement("span");number.className="deep-page-number";number.textContent=String(index+1);
+ const label=document.createElement("span");label.className="deep-page-label";label.textContent="راه دانش · دفتر استعداد درخشان";
+ top.append(number,label);article.appendChild(top);
+ const h=document.createElement("h4");h.textContent=page.title||("بخش "+(index+1));article.appendChild(h);
+ (page.paragraphs||[]).forEach(text=>{
+  const p=document.createElement("p");p.textContent=text;article.appendChild(p);
+ });
+ if(page.formula){const f=document.createElement("div");f.className="deep-page-formula";f.textContent=page.formula;article.appendChild(f);}
+ if(page.diagram){const visual=makeDiagram(page.diagram);if(visual)article.appendChild(visual);}
+ if(Array.isArray(page.bullets)&&page.bullets.length){
+  const ul=document.createElement("ul");ul.className="deep-page-bullets";
+  page.bullets.forEach(value=>{const li=document.createElement("li");li.textContent=value;ul.appendChild(li);});
+  article.appendChild(ul);
+ }
+ if(page.example){
+  const ex=document.createElement("section");ex.className="deep-page-example";
+  const eh=document.createElement("h5");eh.textContent=page.example.title||"مثال حل‌شده";
+  const prompt=document.createElement("p");prompt.textContent=page.example.prompt||"";
+  ex.append(eh,prompt);
+  if(Array.isArray(page.example.steps)&&page.example.steps.length){
+   const ol=document.createElement("ol");page.example.steps.forEach(step=>{const li=document.createElement("li");li.textContent=step;ol.appendChild(li);});ex.appendChild(ol);
+  }
+  if(page.example.result){const result=document.createElement("div");result.className="deep-page-result";result.textContent="نتیجه: "+page.example.result;ex.appendChild(result);}
+  article.appendChild(ex);
+ }
+ if(Array.isArray(page.questions)&&page.questions.length){
+  const qs=document.createElement("section");qs.className="deep-page-questions";
+  page.questions.forEach((q,i)=>{
+   const d=document.createElement("details");d.className="deep-page-question";
+   const sum=document.createElement("summary");sum.textContent=(q.level?"["+q.level+"] ":"")+"پرسش "+(i+1)+" ـ "+q.prompt;
+   const ans=document.createElement("div");ans.className="deep-answer";
+   const a=document.createElement("p");a.textContent="پاسخ: "+(q.answer||"");
+   const why=document.createElement("p");why.textContent="استدلال: "+(q.solution||"");
+   ans.append(a,why);d.append(sum,ans);qs.appendChild(d);
+  });
+  article.appendChild(qs);
+ }
+ if(page.note){const note=document.createElement("div");note.className="deep-page-note";note.textContent=page.note;article.appendChild(note);}
+ const footer=document.createElement("div");footer.className="deep-page-footer";
+ const ft1=document.createElement("span");ft1.textContent="درس‌نامهٔ تکمیلی و تألیفی";
+ const ft2=document.createElement("span");ft2.textContent="صفحهٔ "+(index+1)+" از ۱۰";
+ footer.append(ft1,ft2);article.appendChild(footer);
+ wrap.appendChild(article);
+});
+return wrap;
+}
+
 function renderDetail(chapter,index){
 detail.innerHTML="";
 const extra=(window.RahDaneshEnhancements||{})[key]?.[index]||{};
@@ -520,6 +799,7 @@ if(chapter.diagram){const visual=makeDiagram(chapter.diagram);if(visual)detail.a
 const imageBox=makeChapterImage(extra.image);if(imageBox)detail.append(imageBox);
 const keyPoints=makeLearningPanel("نکات کلیدی",extra.keyPoints,"key-points");if(keyPoints)detail.append(keyPoints);
 const deep=makeLearningParagraphs("شرح تکمیلی و پیوند مفاهیم",extra.deepDive,"");if(deep)detail.append(deep);
+const deepPages=renderDeepLessonPages(extra);if(deepPages)detail.append(deepPages);
 if(Array.isArray(chapter.sections)&&chapter.sections.length){
 const toc=document.createElement("nav");toc.className="lesson-toc";toc.setAttribute("aria-label","فهرست زیرعنوان‌های درس");
 chapter.sections.forEach((section,i)=>{
