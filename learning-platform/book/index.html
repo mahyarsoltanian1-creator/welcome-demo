@@ -117,6 +117,8 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 </main><footer class="wrap">راه دانش <b>✦</b> یادگیری عمیق، قدم‌به‌قدم</footer>
 <script src="../data/course-content.js?v=20261203-17"></script>
 <script src="../data/lesson-enhancements.js?v=20261203-17"></script>
+<script src="../data/grade10-content.js?v=20261204-2"></script>
+<script src="../data/upper-secondary-outlines.js?v=20261204-2"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -443,7 +445,9 @@ document.getElementById("sourceNote").classList.remove("hidden");
 detail.classList.add("hidden");
 course.chapters.forEach((chapter,index)=>{
 const button=document.createElement("button");button.type="button";button.className="chapter-btn";
-button.innerHTML="<span>"+(chapter.isSupplementary?"مطالعه و مرور":(course.unitLabel || "فصل")+" "+(index+1))+" · "+chapter.title+"</span><small>"+(chapter.sections?chapter.sections.length:0)+" زیرعنوان توضیح‌دار · مثال و خودآزمایی</small>";
+const sectionCount=chapter.sections?chapter.sections.length:0;
+const statusText=sectionCount?sectionCount+" زیرعنوان توضیح‌دار · مثال و خودآزمایی":(course.outlineOnly?"فهرست فصل ثبت شده؛ درس‌نامه در حال تکمیل":"محتوای تفصیلی این فصل در حال آماده‌سازی");
+button.innerHTML="<span>"+(chapter.isSupplementary?"مطالعه و مرور":(course.unitLabel || "فصل")+" "+(index+1))+" · "+chapter.title+"</span><small>"+statusText+"</small>";
 button.addEventListener("click",()=>openUnitPage(index));
 chapterList.appendChild(button);
 });
@@ -561,7 +565,7 @@ ans.append(ansHead,ansText);check.append(summary,ans);box.appendChild(check);
 detail.appendChild(box);
 });
 }else{
-const noContent=document.createElement("div");noContent.className="empty-state";noContent.textContent="برای این فصل هنوز زیرعنوان‌های تفصیلی ثبت نشده‌اند.";detail.appendChild(noContent);
+const noContent=document.createElement("div");noContent.className="empty-state";noContent.textContent=course.outlineOnly?"فهرست این فصل ثبت شده است؛ درس‌نامهٔ مفهومی، مثال‌ها و خودآزمایی در مرحلهٔ تکمیل قرار دارند.":"برای این فصل هنوز زیرعنوان‌های تفصیلی ثبت نشده‌اند.";detail.appendChild(noContent);
 }
 const secondary=makeLearningPanel("نکات تکمیلی و فرعی",extra.secondaryPoints,"secondary-points");if(secondary)detail.append(secondary);
 const study=makeLearningPanel("مسیر پیشنهادی مطالعه",extra.studyPath,"");if(study)detail.append(study);
