@@ -177,6 +177,8 @@ line-height:1.8;margin:0 0 10px;color:var(--ink)
 <script src="../data/upper-secondary-outlines.js?v=20261204-2"></script>
 <script src="../data/general-grades11-12-content.js?v=20261204-6"></script>
 <script src="../data/gifted-deep-pages-11-12.js?v=20261204-2"></script>
+<script src="../data/gifted-deep-pages-grade10.js?v=20261204-1"></script>
+<script src="../data/grade10-regular-deep-pages.js?v=20261204-1"></script>
 <script>
 (function(){
 const qs=new URLSearchParams(location.search),grade=Number(qs.get("g")),slug=qs.get("b")||"",title=qs.get("t")||"کتاب درسی",branch=qs.get("branch")||"";
@@ -722,7 +724,7 @@ if(!Array.isArray(extra.pages)||extra.pages.length!==10)return null;
 const wrap=document.createElement("section");wrap.className="deep-pages";
 const toolbar=document.createElement("div");toolbar.className="deep-pages-toolbar";
 const titleBox=document.createElement("div");
-const title=document.createElement("strong");title.textContent="درس‌نامهٔ تفصیلی ۱۰ صفحه‌ای";
+const title=document.createElement("strong");title.textContent=extra.documentTitle||"درس‌نامهٔ تفصیلی ۱۰ صفحه‌ای";
 const sub=document.createElement("small");sub.textContent="هر صفحه یک بخش مستقل دارد؛ برای چاپ، فقط همین ده صفحه آماده می‌شود.";
 titleBox.append(title,sub);
 const print=document.createElement("button");print.type="button";print.className="deep-print-button";print.textContent="چاپ / ذخیره به PDF";
@@ -737,7 +739,7 @@ extra.pages.forEach((page,index)=>{
  const article=document.createElement("article");article.className="deep-print-page";
  const top=document.createElement("div");top.className="deep-page-top";
  const number=document.createElement("span");number.className="deep-page-number";number.textContent=String(index+1);
- const label=document.createElement("span");label.className="deep-page-label";label.textContent="راه دانش · دفتر استعداد درخشان";
+ const label=document.createElement("span");label.className="deep-page-label";label.textContent="راه دانش · "+(extra.documentLabel||(key.includes("gifted")?"دفتر استعداد درخشان":"درس‌نامهٔ تکمیلی"));
  top.append(number,label);article.appendChild(top);
  const h=document.createElement("h4");h.textContent=page.title||("بخش "+(index+1));article.appendChild(h);
  (page.paragraphs||[]).forEach(text=>{
@@ -775,7 +777,7 @@ extra.pages.forEach((page,index)=>{
  }
  if(page.note){const note=document.createElement("div");note.className="deep-page-note";note.textContent=page.note;article.appendChild(note);}
  const footer=document.createElement("div");footer.className="deep-page-footer";
- const ft1=document.createElement("span");ft1.textContent="درس‌نامهٔ تکمیلی و تألیفی";
+ const ft1=document.createElement("span");ft1.textContent=extra.documentLabel||"درس‌نامهٔ تکمیلی و تألیفی";
  const ft2=document.createElement("span");ft2.textContent="صفحهٔ "+(index+1)+" از ۱۰";
  footer.append(ft1,ft2);article.appendChild(footer);
  wrap.appendChild(article);
