@@ -3,10 +3,14 @@
 (function(){
  const Q=(level,prompt,answer,solution)=>({level,prompt,answer,solution});
  const E=(title,prompt,steps,result)=>({title,prompt,steps,result});
- const P=(title,paragraphs,type,diagramTitle,steps,bullets,example,questions,formula)=>({
-  title,paragraphs,diagram:{type,title:diagramTitle,...(type==="custom-flow"?{steps:steps||["پرسش","تحلیل","بررسی","نتیجه"]}:{})},
-  ...(bullets?{bullets}:{}),...(example?{example}:{}),...(questions?{questions}:{}),...(formula?{formula}:{})
- });
+ const P=(title,paragraphs,type,diagramTitle,steps,bullets,example,questions,formula)=>{
+  // آرایهٔ پرسش‌ها گاهی به‌صورت آرگومان هفتم نوشته شده؛ آن را به questions منتقل کن.
+  if(Array.isArray(example)&&questions===undefined){questions=example;example=undefined;}
+  return {
+   title,paragraphs,diagram:{type,title:diagramTitle,...(type==="custom-flow"?{steps:steps||["پرسش","تحلیل","بررسی","نتیجه"]}:{})},
+   ...(bullets?{bullets}:{}),...(example?{example}:{}),...(questions?{questions}:{}),...(formula?{formula}:{})
+  };
+ };
  const put=(key,documentTitle,pages)=>{
   window.RahDaneshEnhancements=window.RahDaneshEnhancements||{};
   const list=window.RahDaneshEnhancements[key]||[];
